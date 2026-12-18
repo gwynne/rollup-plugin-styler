@@ -34,4 +34,6 @@ export interface PublicOptions<T extends Type = Type> extends Pick<
 
 export type Options<T extends Type = Type> = SassOptions<T>;
 
+export type Data = Error | { file: string } | { contents: string } | null;
+
 export type Result = CompileResult;

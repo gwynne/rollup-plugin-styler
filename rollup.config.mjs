@@ -8,7 +8,6 @@ import replace from "@rollup/plugin-replace";
 import terser from "@rollup/plugin-terser";
 import typescript from "@rollup/plugin-typescript";
 import dts from "rollup-plugin-dts";
-// eslint-disable-next-line import/no-unresolved
 import externals from "rollup-plugin-node-externals";
 import pkg from "./package.json" with { type: "json" };
 
@@ -20,10 +19,11 @@ const config = [
   // Bundle
   {
     input: "./src/index.ts",
-    output: [
-      { format: "cjs", file: pkg.exports.require, exports: "default" },
-      { format: "es", file: pkg.exports.import, exports: "default" },
-    ],
+    output: {
+      format: "es",
+      file: pkg.exports.default,
+      exports: "default",
+    },
     plugins: [
       externals({ deps: true, devDeps: true }),
       replace({

@@ -25,7 +25,7 @@ const loader: Loader<LESSLoaderOptions> = {
         outputSourceFiles: true,
         sourceMapBasepath: path.dirname(this.id),
         disableSourcemapAnnotation: true,
-      } as Record<string, unknown>,
+      } as Less.SourceMapOption,
     });
 
     const deps = res.imports;

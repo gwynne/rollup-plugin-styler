@@ -1,3 +1,53 @@
+## [3.0.1](https://github.com/plumelo/rollup-plugin-styler/compare/v3.0.0...v3.0.1) (2026-10-20)
+
+
+### Bug Fixes
+
+* **deps:** raise floors on vulnerable deps ([9399112](https://github.com/plumelo/rollup-plugin-styler/commit/9399112c3e161409ce501587c0e46ee7c502b324)), closes [#155](https://github.com/plumelo/rollup-plugin-styler/issues/155)
+
+# [3.0.0](https://github.com/plumelo/rollup-plugin-styler/compare/v2.1.1...v3.0.0) (2026-10-20)
+
+
+### Code Refactoring
+
+* drop cjs build, esm-only package ([0cc2a4f](https://github.com/plumelo/rollup-plugin-styler/commit/0cc2a4ffc6b5e9ea7ed3d6e0abf90722da3a06c8))
+* drop cjs shim, go full esm-only ([d3e41df](https://github.com/plumelo/rollup-plugin-styler/commit/d3e41df1985b0d49da44085fd5d5da882d1fabc2))
+
+
+### BREAKING CHANGES
+
+* the package no longer ships a CommonJS entry.
+require() on Node >= 22.12 loads the ESM namespace ({ default })
+instead of the plugin factory; on Node 22.0-22.11 it fails with
+ERR_REQUIRE_ESM. Use import or stay on v2.x for require()-based
+configs.
+* dist/index.cjs is now an interop shim for the ESM
+output; loading the package with require() needs Node >= 22.12
+(require(esm)). On Node 22.0-22.11 or with require-only tooling on
+older Node, use ESM or a bundler instead. The plugin API (default
+export factory) is unchanged.
+
+## [2.1.1](https://github.com/plumelo/rollup-plugin-styler/compare/v2.1.0...v2.1.1) (2026-10-19)
+
+
+### Bug Fixes
+
+* ship src corrections from the eslint migration ([2161350](https://github.com/plumelo/rollup-plugin-styler/commit/2161350a6208d7c44dc0db76143be6f4c41764f4))
+
+# [2.1.0](https://github.com/plumelo/rollup-plugin-styler/compare/v2.0.0...v2.1.0) (2026-07-31)
+
+
+### Bug Fixes
+
+* **less:** disable sourcemap annotation to prevent duplicate comments ([b5dc3ba](https://github.com/plumelo/rollup-plugin-styler/commit/b5dc3ba1a002aca43f95261cc7aaf89d2ad458d4)), closes [less/less.js#4378](https://github.com/less/less.js/issues/4378) [less/less.js#3517](https://github.com/less/less.js/issues/3517) [query#hash](https://github.com/query/issues/hash) [rollup#6240](https://github.com/rollup/issues/6240)
+* **test:** revert test script, rely on CI NODE_OPTIONS for ESM ([a0eb969](https://github.com/plumelo/rollup-plugin-styler/commit/a0eb969b33d1aa8cc2f2dd6a22823d3c0782f999))
+* **typedoc:** update config ([cd0d808](https://github.com/plumelo/rollup-plugin-styler/commit/cd0d8083ee6f342c8d0b9df89d8a3eed0a8db608))
+
+
+### Features
+
+* **load-module:** support ESM-only packages with exports fields ([e2b2a27](https://github.com/plumelo/rollup-plugin-styler/commit/e2b2a2736ca85fcd8467b10dd463aacf2d529907))
+
 # [2.0.0](https://github.com/plumelo/rollup-plugin-styler/compare/v1.8.0...v2.0.0) (2025-02-09)
 
 

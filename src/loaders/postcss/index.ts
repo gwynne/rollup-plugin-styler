@@ -2,26 +2,25 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { makeLegalIdentifier } from "@rollup/pluginutils";
 import cssnano from "cssnano";
-import fs from "fs-extra";
-import postcss, { type AcceptedPlugin, type ProcessOptions } from "postcss";
-import type { RawSourceMap } from "source-map-js";
-import type { InjectOptions, PostCSSLoaderOptions } from "../../types.js";
-import { humanlizePath, normalizePath } from "../../utils/path.js";
-import { resolveAsync } from "../../utils/resolve.js";
-import safeId from "../../utils/safe-id.js";
-import { mm } from "../../utils/sourcemap.js";
-import type { Loader } from "../types.js";
-import loadConfig from "./config.js";
-import postcssICSS from "./icss/index.js";
-import postcssImport from "./import/index.js";
-import postcssModules from "./modules/index.js";
-import postcssNoop from "./noop.js";
-import postcssUrl from "./url/index.js";
+import { PostCSSLoaderOptions, InjectOptions } from "../../types";
+import { humanlizePath, normalizePath } from "../../utils/path";
+import { mm } from "../../utils/sourcemap";
+import { resolveAsync } from "../../utils/resolve";
+import { ensurePCSSOption, ensurePCSSPlugins } from "../../utils/options";
+import safeId from "../../utils/safe-id";
+import { Loader } from "../types";
+import loadConfig from "./config";
+import postcssImport from "./import";
+import postcssUrl from "./url";
+import postcssModules from "./modules";
+import postcssICSS from "./icss";
+import postcssNoop from "./noop";
+import { fileURLToPath } from "url";
 
 const baseDir = path.dirname(fileURLToPath(import.meta.url));
 
 let injectorId: string;
-const testing = process.env.NODE_ENV === "test";
+const isTesting = process.env.NODE_ENV === "test";
 
 const cssVarName = "css";
 const reservedWords = [cssVarName];
@@ -48,8 +47,8 @@ const loader: Loader<PostCSSLoaderOptions> = {
     const options = { ...this.options };
     const config = await loadConfig(this.id, options.config);
     const plugins: AcceptedPlugin[] = [];
-    const autoModules = ensureAutoModules(options.autoModules, this.id);
-    const supportModules = Boolean(options.modules || autoModules);
+    const isAutoModules = ensureAutoModules(options.autoModules, this.id);
+    const isSupportModules = Boolean(options.modules || isAutoModules);
     const modulesExports: Record<string, string> = {};
 
     const postcssOpts: PostCSSOptions = {
@@ -67,20 +66,29 @@ const loader: Loader<PostCSSLoaderOptions> = {
 
     delete postcssOpts.plugins;
 
+    // Resolve string-based parser/syntax/stringifier/plugins lazily (async)
+    if (typeof postcssOpts.parser === "string")
+      postcssOpts.parser = await ensurePCSSOption(postcssOpts.parser, "parser");
+    if (typeof postcssOpts.syntax === "string")
+      postcssOpts.syntax = await ensurePCSSOption(postcssOpts.syntax, "syntax");
+    if (typeof postcssOpts.stringifier === "string")
+      postcssOpts.stringifier = await ensurePCSSOption(postcssOpts.stringifier, "stringifier");
+
     if (options.import)
       plugins.push(postcssImport({ extensions: options.extensions, ...options.import }));
 
     if (options.url) plugins.push(postcssUrl({ inline: Boolean(options.inject), ...options.url }));
 
-    if (options.postcss.plugins) plugins.push(...options.postcss.plugins);
+    if (options.postcss.plugins)
+      plugins.push(...(await ensurePCSSPlugins(options.postcss.plugins)));
 
     if (config.plugins) plugins.push(...config.plugins);
 
-    if (supportModules) {
+    if (isSupportModules) {
       const modulesOptions = typeof options.modules === "object" ? options.modules : {};
       plugins.push(
         ...postcssModules({
-          generateScopedName: testing ? "[name]_[local]" : undefined,
+          generateScopedName: isTesting ? "[name]_[local]" : undefined,
           failOnWrongOrder: true,
           ...modulesOptions,
         }),
@@ -96,7 +104,7 @@ const loader: Loader<PostCSSLoaderOptions> = {
     // Avoid PostCSS warning
     if (plugins.length === 0) plugins.push(postcssNoop);
 
-    const res = await postcss(plugins).process(code, postcssOpts);
+    const res = await postcss(plugins).process(code, postcssOpts as ProcessOptions);
 
     for (const msg of res.messages)
       switch (msg.type) {
@@ -174,7 +182,7 @@ const loader: Loader<PostCSSLoaderOptions> = {
         const injectorCall = `${injectorName}(${cssVarName},${JSON.stringify(injectorOptions)});`;
 
         if (!injectorId) {
-          const opts = { basedirs: [path.join(testing ? process.cwd() : baseDir, "runtime")] };
+          const opts = { basedirs: [path.join(isTesting ? process.cwd() : baseDir, "runtime")] };
           injectorId = await resolveAsync(["./inject-css"], opts);
           injectorId = `"${normalizePath(injectorId)}"`;
         }
@@ -209,11 +217,11 @@ const loader: Loader<PostCSSLoaderOptions> = {
 
     if (!options.inject) output.push(`var ${modulesVarName} = ${JSON.stringify(modulesExports)};`);
 
-    const defaultExport = `export default ${supportModules ? modulesVarName : cssVarName};`;
+    const defaultExport = `export default ${isSupportModules ? modulesVarName : cssVarName};`;
     output.push(defaultExport);
 
     if (options.dts && (await fs.pathExists(this.id))) {
-      if (supportModules)
+      if (isSupportModules)
         dts.push(
           `interface ModulesExports ${JSON.stringify(modulesExports)}`,
 

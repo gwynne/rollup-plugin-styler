@@ -8,16 +8,12 @@ import type { Extracted, LoaderContext } from "./loaders/types.js";
 import type { ExtractedData, Options, PostCSSLoaderOptions } from "./types.js";
 import concat from "./utils/concat.js";
 import {
-  ensurePCSSOption,
-  ensurePCSSPlugins,
-  ensureUseOption,
-  inferHandlerOption,
-  inferModeOption,
   inferOption,
+  inferModeOption,
   inferSourceMapOption,
-} from "./utils/options.js";
-import { humanlizePath, isAbsolutePath, isRelativePath, normalizePath } from "./utils/path.js";
-import { mm } from "./utils/sourcemap.js";
+  inferHandlerOption,
+  ensureUseOption,
+} from "./utils/options";
 
 export default (options: Options = {}): Plugin => {
   const isIncluded = createFilter(options.include, options.exclude);
@@ -47,14 +43,13 @@ export default (options: Options = {}): Plugin => {
   )
     throw new Error("`inject.treeshakeable` option is incompatible with `namedExports` option");
 
-  if (options.parser) loaderOpts.postcss.parser = ensurePCSSOption(options.parser, "parser");
+  if (options.parser) loaderOpts.postcss.parser = options.parser;
 
-  if (options.syntax) loaderOpts.postcss.syntax = ensurePCSSOption(options.syntax, "syntax");
+  if (options.syntax) loaderOpts.postcss.syntax = options.syntax;
 
-  if (options.stringifier)
-    loaderOpts.postcss.stringifier = ensurePCSSOption(options.stringifier, "stringifier");
+  if (options.stringifier) loaderOpts.postcss.stringifier = options.stringifier;
 
-  if (options.plugins) loaderOpts.postcss.plugins = ensurePCSSPlugins(options.plugins);
+  if (options.plugins) loaderOpts.postcss.plugins = options.plugins;
 
   const loaders = new Loaders({
     use: [["postcss", loaderOpts], ...ensureUseOption(options), ["sourcemap", {}]],

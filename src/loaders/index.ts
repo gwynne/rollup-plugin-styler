@@ -60,7 +60,6 @@ export default class Loaders {
 
   async process(payload: Payload, context: LoaderContext): Promise<Payload> {
     if (!this.workQueue) {
-      // eslint-disable-next-line import/no-unresolved
       const { default: pQueue } = await import("p-queue");
       this.workQueue = new pQueue({ concurrency: threadPoolSize - 1 });
     }
