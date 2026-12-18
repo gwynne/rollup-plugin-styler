@@ -1,4 +1,3 @@
-import type PQueue from "p-queue";
 import lessLoader from "./less/index.js";
 import postcssLoader from "./postcss/index.js";
 import sassLoader from "./sass/index.js";
@@ -11,13 +10,6 @@ function matchFile(file: string, condition: Loader["test"]): boolean {
   if (typeof condition === "function") return condition(file);
   return condition.test(file);
 }
-
-// This queue makes sure one thread is always available,
-// which is necessary for some cases
-// ex.: https://github.com/sass/node-sass/issues/857
-const threadPoolSize = process.env.UV_THREADPOOL_SIZE
-  ? Number.parseInt(process.env.UV_THREADPOOL_SIZE, 10)
-  : 4; // default `libuv` threadpool size
 
 /** Options for {@link Loaders} class */
 interface LoadersOptions {
@@ -33,7 +25,6 @@ export default class Loaders {
   private readonly use: Map<string, Record<string, unknown>>;
   private readonly test: (file: string) => boolean;
   private readonly loaders = new Map<string, Loader>();
-  private workQueue?: PQueue;
 
   constructor(options: LoadersOptions) {
     this.use = new Map(options.use.reverse());
@@ -59,21 +50,15 @@ export default class Loaders {
   }
 
   async process(payload: Payload, context: LoaderContext): Promise<Payload> {
-    if (!this.workQueue) {
-      const { default: pQueue } = await import("p-queue");
-      this.workQueue = new pQueue({ concurrency: threadPoolSize - 1 });
-    }
-    const workQueue = this.workQueue;
     for await (const [name, options] of this.use) {
       const loader = this.loaders.get(name);
       if (!loader) continue;
       const ctx: LoaderContext = { ...context, options };
 
       if (loader.alwaysProcess || matchFile(ctx.id, loader.test)) {
-        payload = (await workQueue.add(loader.process.bind(ctx, payload)))!;
+        payload = await loader.process.call(ctx, payload);
       }
     }
-
     return payload;
   }
 }

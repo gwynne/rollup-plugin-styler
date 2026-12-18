@@ -7,13 +7,15 @@ import Loaders from "./loaders/index.js";
 import type { Extracted, LoaderContext } from "./loaders/types.js";
 import type { ExtractedData, Options, PostCSSLoaderOptions } from "./types.js";
 import concat from "./utils/concat.js";
+import { humanlizePath, isAbsolutePath, isRelativePath, normalizePath } from "./utils/path.js";
+import { mm } from "./utils/sourcemap.js";
 import {
   inferOption,
   inferModeOption,
   inferSourceMapOption,
   inferHandlerOption,
   ensureUseOption,
-} from "./utils/options";
+} from "./utils/options.js";
 
 export default (options: Options = {}): Plugin => {
   const isIncluded = createFilter(options.include, options.exclude);
@@ -62,16 +64,16 @@ export default (options: Options = {}): Plugin => {
   const plugin: Plugin = {
     name: "styles",
 
-    async transform(code, id) {
-      if (!isIncluded(id) || !loaders.isSupported(id)) return null;
+    async transform(code, _, roptions) {
+      if (!isIncluded(roptions.rawId) || !loaders.isSupported(roptions.rawId)) return null;
 
       // Skip empty files
       if (code.replaceAll(/\s/g, "") === "") return null;
 
-      if (typeof options.onImport === "function") options.onImport(code, id);
+      if (typeof options.onImport === "function") options.onImport(code, roptions.rawId);
 
       const ctx: LoaderContext = {
-        id,
+        id: roptions.rawId,
         sourceMap,
         deps: new Set(),
         assets: new Map<string, Uint8Array>(),

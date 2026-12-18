@@ -1,4 +1,4 @@
-import { resolveSync, ResolveOpts, packageFilterBuilder } from "./resolve";
+import { packageFilterBuilder } from "./resolve.js";
 import { createRequire } from "node:module";
 import { type ResolveOpts, resolveSync } from "./resolve.js";
 

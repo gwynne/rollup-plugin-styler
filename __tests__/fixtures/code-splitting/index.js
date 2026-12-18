@@ -1,4 +1,4 @@
-import "./third.scss";
+import third from "./third.scss";
 import fourth from "./fourth.scss";
 import "./sub/index.js";
 
@@ -9,4 +9,4 @@ import "./sub/index.js";
   console.log(first, second, otherScript);
 })();
 
-console.log(fourth);
+console.log(third, fourth);

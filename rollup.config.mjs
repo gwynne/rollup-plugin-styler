@@ -1,6 +1,5 @@
 import { readdirSync } from "node:fs";
 import { URL } from "node:url";
-import { babel } from "@rollup/plugin-babel";
 import commonjs from "@rollup/plugin-commonjs";
 import json from "@rollup/plugin-json";
 import resolve from "@rollup/plugin-node-resolve";
@@ -34,7 +33,6 @@ const config = [
       resolve({ preferBuiltins: true, extensions }),
       commonjs(),
       typescript(),
-      babel({ babelHelpers: "bundled", extensions }),
       terser({ compress: true, mangle: true, format: { comments: false } }),
     ],
   },
@@ -47,11 +45,6 @@ const config = [
       json(),
       resolve({ preferBuiltins: true }),
       commonjs(),
-      babel({
-        babelHelpers: "bundled",
-        configFile: false,
-        presets: [["@babel/preset-env", { modules: false, targets: { ie: "8" } }]],
-      }),
       terser({ format: { comments: false } }),
     ],
   },

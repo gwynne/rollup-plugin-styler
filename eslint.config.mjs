@@ -17,7 +17,6 @@ export default tseslint.config(
       "docs/**",
       "__tests__/fixtures/**",
       "eslint.config.*",
-      "babel.config.js",
       "runtime/**",
     ],
   },

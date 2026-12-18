@@ -400,11 +400,11 @@ validateMany("extract", [
     title: "asset-file-names",
     input: "simple/index.js",
     outputOpts: {
-      assetFileNames({ name }) {
+      assetFileNames({ names }) {
         const p = "[name][extname]";
-        if (!name) return p;
-        if (name.endsWith(".css")) return `css/${p}`;
-        if (name.endsWith(".map")) return `map/${p}`;
+        if (!names[0]) return p;
+        if (names[0].endsWith(".css")) return `css/${p}`;
+        if (names[0].endsWith(".map")) return `map/${p}`;
         return p;
       },
     },

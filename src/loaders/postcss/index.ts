@@ -1,21 +1,24 @@
+import fs from "node:fs";
+import fsAsync from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { makeLegalIdentifier } from "@rollup/pluginutils";
 import cssnano from "cssnano";
-import { PostCSSLoaderOptions, InjectOptions } from "../../types";
-import { humanlizePath, normalizePath } from "../../utils/path";
-import { mm } from "../../utils/sourcemap";
-import { resolveAsync } from "../../utils/resolve";
-import { ensurePCSSOption, ensurePCSSPlugins } from "../../utils/options";
-import safeId from "../../utils/safe-id";
-import { Loader } from "../types";
-import loadConfig from "./config";
-import postcssImport from "./import";
-import postcssUrl from "./url";
-import postcssModules from "./modules";
-import postcssICSS from "./icss";
-import postcssNoop from "./noop";
-import { fileURLToPath } from "url";
+import postcss, { type AcceptedPlugin, type ProcessOptions } from "postcss";
+import type { RawSourceMap } from "source-map-js";
+import type { PostCSSLoaderOptions, InjectOptions } from "../../types.js";
+import { humanlizePath, normalizePath } from "../../utils/path.js";
+import { mm } from "../../utils/sourcemap.js";
+import { resolveAsync } from "../../utils/resolve.js";
+import { ensurePCSSOption, ensurePCSSPlugins } from "../../utils/options.js";
+import safeId from "../../utils/safe-id.js";
+import type { Loader } from "../types.js";
+import loadConfig from "./config.js";
+import postcssImport from "./import/index.js";
+import postcssUrl from "./url/index.js";
+import postcssModules from "./modules/index.js";
+import postcssICSS from "./icss/index.js";
+import postcssNoop from "./noop.js";
 
 const baseDir = path.dirname(fileURLToPath(import.meta.url));
 
@@ -220,7 +223,7 @@ const loader: Loader<PostCSSLoaderOptions> = {
     const defaultExport = `export default ${isSupportModules ? modulesVarName : cssVarName};`;
     output.push(defaultExport);
 
-    if (options.dts && (await fs.pathExists(this.id))) {
+    if (options.dts && fs.existsSync(this.id)) {
       if (isSupportModules)
         dts.push(
           `interface ModulesExports ${JSON.stringify(modulesExports)}`,
@@ -233,7 +236,7 @@ const loader: Loader<PostCSSLoaderOptions> = {
         );
 
       dts.push(defaultExport);
-      await fs.writeFile(`${this.id}.d.ts`, dts.filter(Boolean).join("\n"));
+      await fsAsync.writeFile(`${this.id}.d.ts`, dts.filter(Boolean).join("\n"));
     }
 
     return { code: output.filter(Boolean).join("\n"), map, extracted };

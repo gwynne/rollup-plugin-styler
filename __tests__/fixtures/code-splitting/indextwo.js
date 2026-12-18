@@ -1,4 +1,4 @@
-import "./thirdtwo.scss";
+import thirdtwo from "./thirdtwo.scss";
 import fourthtwo from "./fourthtwo.scss";
 import "./sub/index.js";
 
@@ -9,4 +9,4 @@ import "./sub/index.js";
   console.log(first, second, otherScript);
 })();
 
-console.log(fourthtwo);
+console.log(thirdtwo, fourthtwo);

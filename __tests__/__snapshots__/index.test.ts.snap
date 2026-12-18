@@ -43,8 +43,8 @@ function injector_4a8cea7e (css, options) {
     var styleTag = document.createElement("style");
     styleTag.setAttribute("type", "text/css");
     if (options.attributes) {
-      var k = Object.keys(options.attributes);
-      for (var i = 0; i < k.length; i++) {
+      const k = Object.keys(options.attributes);
+      for (let i = 0; i < k.length; i++) {
         styleTag.setAttribute(k[i], options.attributes[k[i]]);
       }
     }
@@ -57,14 +57,14 @@ function injector_4a8cea7e (css, options) {
   var styleTag;
 
   if (singleTag) {
-    var id = containers.indexOf(container);
+    let id = containers.indexOf(container);
 
     if (id === -1) {
       id = containers.push(container) - 1;
       styleTags[id] = {};
     }
 
-    if (styleTags[id] && styleTags[id][position]) {
+    if (styleTags[id]?.[position]) {
       styleTag = styleTags[id][position];
     } else {
       styleTag = styleTags[id][position] = createStyleTag();
@@ -118,8 +118,8 @@ function injector_4a8cea7e (css, options) {
     var styleTag = document.createElement("style");
     styleTag.setAttribute("type", "text/css");
     if (options.attributes) {
-      var k = Object.keys(options.attributes);
-      for (var i = 0; i < k.length; i++) {
+      const k = Object.keys(options.attributes);
+      for (let i = 0; i < k.length; i++) {
         styleTag.setAttribute(k[i], options.attributes[k[i]]);
       }
     }
@@ -132,14 +132,14 @@ function injector_4a8cea7e (css, options) {
   var styleTag;
 
   if (singleTag) {
-    var id = containers.indexOf(container);
+    let id = containers.indexOf(container);
 
     if (id === -1) {
       id = containers.push(container) - 1;
       styleTags[id] = {};
     }
 
-    if (styleTags[id] && styleTags[id][position]) {
+    if (styleTags[id]?.[position]) {
       styleTag = styleTags[id][position];
     } else {
       styleTag = styleTags[id][position] = createStyleTag();
@@ -158,7 +158,7 @@ function injector_4a8cea7e (css, options) {
   }
 }
 
-var css = ".subpartial {\\n  -webkit-box-shadow: inset 0 2px 0px #dcffa6,\\n              0 2px 5px #000;\\n          box-shadow: inset 0 2px 0px #dcffa6,\\n              0 2px 5px #000\\n}\\n\\n.partial {\\n    color: red\\n}\\n\\n.prefixed {\\n  display: -webkit-box;\\n  display: -webkit-flex;\\n  display: flex\\n}\\n";
+var css = ".subpartial {\\n  -webkit-box-shadow: inset 0 2px 0px #dcffa6,\\n              0 2px 5px #000;\\n          box-shadow: inset 0 2px 0px #dcffa6,\\n              0 2px 5px #000\\n}\\n\\n.partial {\\n    color: red\\n}\\n\\n.prefixed {\\n  display: -webkit-box;\\n  display: -webkit-flex;\\n  display: -moz-box;\\n  display: flex\\n}\\n";
 injector_4a8cea7e(css,{});
 "
 `;
@@ -346,8 +346,8 @@ function injector_3b481dac (css, options) {
     var styleTag = document.createElement("style");
     styleTag.setAttribute("type", "text/css");
     if (options.attributes) {
-      var k = Object.keys(options.attributes);
-      for (var i = 0; i < k.length; i++) {
+      const k = Object.keys(options.attributes);
+      for (let i = 0; i < k.length; i++) {
         styleTag.setAttribute(k[i], options.attributes[k[i]]);
       }
     }
@@ -360,14 +360,14 @@ function injector_3b481dac (css, options) {
   var styleTag;
 
   if (singleTag) {
-    var id = containers.indexOf(container);
+    let id = containers.indexOf(container);
 
     if (id === -1) {
       id = containers.push(container) - 1;
       styleTags[id] = {};
     }
 
-    if (styleTags[id] && styleTags[id][position]) {
+    if (styleTags[id]?.[position]) {
       styleTag = styleTags[id][position];
     } else {
       styleTag = styleTags[id][position] = createStyleTag();
@@ -438,8 +438,8 @@ function injector_c84cd8fc (css, options) {
     var styleTag = document.createElement("style");
     styleTag.setAttribute("type", "text/css");
     if (options.attributes) {
-      var k = Object.keys(options.attributes);
-      for (var i = 0; i < k.length; i++) {
+      const k = Object.keys(options.attributes);
+      for (let i = 0; i < k.length; i++) {
         styleTag.setAttribute(k[i], options.attributes[k[i]]);
       }
     }
@@ -452,14 +452,14 @@ function injector_c84cd8fc (css, options) {
   var styleTag;
 
   if (singleTag) {
-    var id = containers.indexOf(container);
+    let id = containers.indexOf(container);
 
     if (id === -1) {
       id = containers.push(container) - 1;
       styleTags[id] = {};
     }
 
-    if (styleTags[id] && styleTags[id][position]) {
+    if (styleTags[id]?.[position]) {
       styleTag = styleTags[id][position];
     } else {
       styleTag = styleTags[id][position] = createStyleTag();
@@ -583,7 +583,8 @@ exports[`code-splitting manual-chunks: js 3`] = `
 `;
 
 exports[`code-splitting manual-chunks: js 4`] = `
-"import { m as modules_d55e0e9b } from './fourts-BP89xo1e.js';
+"import { m as modules_e919fe0c } from './thirds-BL1bWIJ4.js';
+import { m as modules_d55e0e9b } from './fourts-BP89xo1e.js';
 import './index-BoTU-xWk.js';
 
 (async () => {
@@ -593,12 +594,13 @@ import './index-BoTU-xWk.js';
   console.log(first, second, otherScript);
 })();
 
-console.log(modules_d55e0e9b);
+console.log(modules_e919fe0c, modules_d55e0e9b);
 "
 `;
 
 exports[`code-splitting manual-chunks: js 5`] = `
-"import { a as modules_3ede29d3 } from './fourts-BP89xo1e.js';
+"import { a as modules_adf0e8cf } from './thirds-BL1bWIJ4.js';
+import { a as modules_3ede29d3 } from './fourts-BP89xo1e.js';
 import './index-BoTU-xWk.js';
 
 (async () => {
@@ -608,7 +610,7 @@ import './index-BoTU-xWk.js';
   console.log(first, second, otherScript);
 })();
 
-console.log(modules_3ede29d3);
+console.log(modules_adf0e8cf, modules_3ede29d3);
 "
 `;
 
@@ -647,7 +649,11 @@ export { css, modules_7a038d99 as default };
 `;
 
 exports[`code-splitting manual-chunks: js 11`] = `
-"
+"var modules_e919fe0c = {"third":"third_third"};
+
+var modules_adf0e8cf = {"thirdtwo":"thirdtwo_thirdtwo"};
+
+export { modules_adf0e8cf as a, modules_e919fe0c as m };
 "
 `;
 
@@ -730,7 +736,8 @@ export { modules_3ede29d3 as a, modules_d55e0e9b as m };
 `;
 
 exports[`code-splitting manual-chunks-only: js 2`] = `
-"import { m as modules_d55e0e9b, a as modules_3ede29d3 } from './fourts-BP89xo1e.js';
+"import { m as modules_e919fe0c, a as modules_adf0e8cf } from './thirds-BL1bWIJ4.js';
+import { m as modules_d55e0e9b, a as modules_3ede29d3 } from './fourts-BP89xo1e.js';
 import './nondynamics-CYQNmqgG.js';
 
 console.log("sub");
@@ -742,7 +749,7 @@ console.log("sub");
   console.log(first$1, second$1, otherScript$1);
 })();
 
-console.log(modules_d55e0e9b);
+console.log(modules_e919fe0c, modules_d55e0e9b);
 
 (async () => {
   const first$1 = await Promise.resolve().then(function () { return first; });
@@ -751,7 +758,7 @@ console.log(modules_d55e0e9b);
   console.log(first$1, second$1, otherScript$1);
 })();
 
-console.log(modules_3ede29d3);
+console.log(modules_adf0e8cf, modules_3ede29d3);
 
 var css$1 = ".first_partial {\\n  color: rosybrown;\\n}\\n\\n.first_first {\\n  color: red;\\n}";
 var modules_efa96bb5 = {"partial":"first_partial","first":"first_first"};
@@ -794,7 +801,8 @@ var nestedScript = /*#__PURE__*/Object.freeze({
 `;
 
 exports[`code-splitting manual-chunks-only: js 3`] = `
-"import './fourts-BP89xo1e.js';
+"import './thirds-BL1bWIJ4.js';
+import './fourts-BP89xo1e.js';
 import './index.js';
 import './nondynamics-CYQNmqgG.js';
 "
@@ -808,7 +816,11 @@ console.log(modules_2539eb5b);
 `;
 
 exports[`code-splitting manual-chunks-only: js 5`] = `
-"
+"var modules_e919fe0c = {"third":"third_third"};
+
+var modules_adf0e8cf = {"thirdtwo":"thirdtwo_thirdtwo"};
+
+export { modules_adf0e8cf as a, modules_e919fe0c as m };
 "
 `;
 
@@ -858,7 +870,7 @@ exports[`code-splitting manual-chunks-only-single: css 1`] = `
 .nestedScript_nestedScript {
   color: rebeccapurple;
 }
-/*# sourceMappingURL=extracted-CP6gRcTj.css.map */"
+/*# sourceMappingURL=extracted-DUG2LJJs.css.map */"
 `;
 
 exports[`code-splitting manual-chunks-only-single: js 1`] = `
@@ -871,7 +883,8 @@ export { modules_3ede29d3 as a, modules_d55e0e9b as m };
 `;
 
 exports[`code-splitting manual-chunks-only-single: js 2`] = `
-"import { m as modules_d55e0e9b, a as modules_3ede29d3 } from './fourts-BP89xo1e.js';
+"import { m as modules_e919fe0c, a as modules_adf0e8cf } from './thirds-BL1bWIJ4.js';
+import { m as modules_d55e0e9b, a as modules_3ede29d3 } from './fourts-BP89xo1e.js';
 import './nondynamics-CYQNmqgG.js';
 
 console.log("sub");
@@ -883,7 +896,7 @@ console.log("sub");
   console.log(first$1, second$1, otherScript$1);
 })();
 
-console.log(modules_d55e0e9b);
+console.log(modules_e919fe0c, modules_d55e0e9b);
 
 (async () => {
   const first$1 = await Promise.resolve().then(function () { return first; });
@@ -892,7 +905,7 @@ console.log(modules_d55e0e9b);
   console.log(first$1, second$1, otherScript$1);
 })();
 
-console.log(modules_3ede29d3);
+console.log(modules_adf0e8cf, modules_3ede29d3);
 
 var css$1 = ".first_partial {\\n  color: rosybrown;\\n}\\n\\n.first_first {\\n  color: red;\\n}";
 var modules_efa96bb5 = {"partial":"first_partial","first":"first_first"};
@@ -935,7 +948,8 @@ var nestedScript = /*#__PURE__*/Object.freeze({
 `;
 
 exports[`code-splitting manual-chunks-only-single: js 3`] = `
-"import './fourts-BP89xo1e.js';
+"import './thirds-BL1bWIJ4.js';
+import './fourts-BP89xo1e.js';
 import './index.js';
 import './nondynamics-CYQNmqgG.js';
 "
@@ -949,14 +963,21 @@ console.log(modules_2539eb5b);
 `;
 
 exports[`code-splitting manual-chunks-only-single: js 5`] = `
-"
+"var modules_e919fe0c = {"third":"third_third"};
+
+var modules_adf0e8cf = {"thirdtwo":"thirdtwo_thirdtwo"};
+
+export { modules_adf0e8cf as a, modules_e919fe0c as m };
 "
 `;
 
-exports[`code-splitting manual-chunks-only-single: map 1`] = `"{"version":3,"sources":["../../../../code-splitting/third.scss","../../../../code-splitting/thirdtwo.scss","../../../../code-splitting/fourth.scss","../../../../code-splitting/fourthtwo.scss","../../../../code-splitting/nondynamic.scss","../../../../code-splitting/nondynamic2.scss","../../../../code-splitting/sub/first.scss","../../../../code-splitting/partial.css","../../../../code-splitting/first.scss","../../../../code-splitting/second.scss","../../../../code-splitting/other-script.scss","../../../../code-splitting/nested-script.scss"],"names":[],"mappings":"AAAA;EACE,aAAA;AACF;ACFA;EACE,cAAA;AACF;ACFA;EACE,cAAA;AACF;ACFA;EACE,eAAA;AACF;ACFA;EACE,kBAAA;AACF;ACFA;EACE,eAAA;AACF;ACFA;EACE,YAAA;AACF;ACFA;EACE,gBAAgB;AAClB;ACAA;EACE,UAAA;AAAF;ACHA;EACE,gBAAA;AACF;ACFA;EACE,YAAA;AACF;ACFA;EACE,oBAAA;AACF","file":"extracted-CP6gRcTj.css","sourcesContent":[".third {\\n  color: maroon;\\n}\\n",".thirdtwo {\\n  color: hotpink;\\n}\\n",".fourth {\\n  color: magenta;\\n}\\n",".fourthtwo {\\n  color: honeydew;\\n}\\n",".nondynamic {\\n  color: deepskyblue;\\n}\\n",".nondynamic2 {\\n  color: deeppink;\\n}\\n",".first_sub {\\n  color: black;\\n}\\n",".partial {\\n  color: rosybrown;\\n}\\n","@import \\"./partial.css\\";\\n\\n.first {\\n  color: red;\\n}\\n",".second {\\n  color: royalblue;\\n}\\n",".other-script {\\n  color: wheat;\\n}\\n",".nested-script {\\n  color: rebeccapurple;\\n}\\n"]}"`;
+exports[`code-splitting manual-chunks-only-single: map 1`] = `"{"version":3,"sources":["../../../../code-splitting/third.scss","../../../../code-splitting/thirdtwo.scss","../../../../code-splitting/fourth.scss","../../../../code-splitting/fourthtwo.scss","../../../../code-splitting/nondynamic.scss","../../../../code-splitting/nondynamic2.scss","../../../../code-splitting/sub/first.scss","../../../../code-splitting/partial.css","../../../../code-splitting/first.scss","../../../../code-splitting/second.scss","../../../../code-splitting/other-script.scss","../../../../code-splitting/nested-script.scss"],"names":[],"mappings":"AAAA;EACE,aAAA;AACF;ACFA;EACE,cAAA;AACF;ACFA;EACE,cAAA;AACF;ACFA;EACE,eAAA;AACF;ACFA;EACE,kBAAA;AACF;ACFA;EACE,eAAA;AACF;ACFA;EACE,YAAA;AACF;ACFA;EACE,gBAAA;ACCF;;AAAA;EACE,UAAA;AAGF;ACNA;EACE,gBAAA;AACF;ACFA;EACE,YAAA;AACF;ACFA;EACE,oBAAA;AACF","file":"extracted-DUG2LJJs.css","sourcesContent":[".third {\\n  color: maroon;\\n}\\n",".thirdtwo {\\n  color: hotpink;\\n}\\n",".fourth {\\n  color: magenta;\\n}\\n",".fourthtwo {\\n  color: honeydew;\\n}\\n",".nondynamic {\\n  color: deepskyblue;\\n}\\n",".nondynamic2 {\\n  color: deeppink;\\n}\\n",".first_sub {\\n  color: black;\\n}\\n",".partial {\\n  color: rosybrown;\\n}\\n","@use \\"./partial.css\\";\\n\\n.first {\\n  color: red;\\n}\\n",".second {\\n  color: royalblue;\\n}\\n",".other-script {\\n  color: wheat;\\n}\\n",".nested-script {\\n  color: rebeccapurple;\\n}\\n"]}"`;
 
 exports[`code-splitting manual-chunks-single: css 1`] = `
-".third_third {
+".first_first_sub {
+  color: black;
+}
+.third_third {
   color: maroon;
 }
 .thirdtwo_thirdtwo {
@@ -974,9 +995,6 @@ exports[`code-splitting manual-chunks-single: css 1`] = `
 .nondynamic2_nondynamic2 {
   color: deeppink;
 }
-.first_first_sub {
-  color: black;
-}
 .nestedScript_nestedScript {
   color: rebeccapurple;
 }
@@ -993,7 +1011,7 @@ exports[`code-splitting manual-chunks-single: css 1`] = `
 .otherScript_otherScript {
   color: wheat;
 }
-/*# sourceMappingURL=extracted-DLVyn32M.css.map */"
+/*# sourceMappingURL=extracted-D8i0s9s9.css.map */"
 `;
 
 exports[`code-splitting manual-chunks-single: js 1`] = `
@@ -1019,7 +1037,8 @@ exports[`code-splitting manual-chunks-single: js 3`] = `
 `;
 
 exports[`code-splitting manual-chunks-single: js 4`] = `
-"import { m as modules_d55e0e9b } from './fourts-BP89xo1e.js';
+"import { m as modules_e919fe0c } from './thirds-BL1bWIJ4.js';
+import { m as modules_d55e0e9b } from './fourts-BP89xo1e.js';
 import './index-BoTU-xWk.js';
 
 (async () => {
@@ -1029,12 +1048,13 @@ import './index-BoTU-xWk.js';
   console.log(first, second, otherScript);
 })();
 
-console.log(modules_d55e0e9b);
+console.log(modules_e919fe0c, modules_d55e0e9b);
 "
 `;
 
 exports[`code-splitting manual-chunks-single: js 5`] = `
-"import { a as modules_3ede29d3 } from './fourts-BP89xo1e.js';
+"import { a as modules_adf0e8cf } from './thirds-BL1bWIJ4.js';
+import { a as modules_3ede29d3 } from './fourts-BP89xo1e.js';
 import './index-BoTU-xWk.js';
 
 (async () => {
@@ -1044,7 +1064,7 @@ import './index-BoTU-xWk.js';
   console.log(first, second, otherScript);
 })();
 
-console.log(modules_3ede29d3);
+console.log(modules_adf0e8cf, modules_3ede29d3);
 "
 `;
 
@@ -1083,11 +1103,15 @@ export { css, modules_7a038d99 as default };
 `;
 
 exports[`code-splitting manual-chunks-single: js 11`] = `
-"
+"var modules_e919fe0c = {"third":"third_third"};
+
+var modules_adf0e8cf = {"thirdtwo":"thirdtwo_thirdtwo"};
+
+export { modules_adf0e8cf as a, modules_e919fe0c as m };
 "
 `;
 
-exports[`code-splitting manual-chunks-single: map 1`] = `"{"version":3,"sources":["../../../../code-splitting/third.scss","../../../../code-splitting/thirdtwo.scss","../../../../code-splitting/fourth.scss","../../../../code-splitting/fourthtwo.scss","../../../../code-splitting/nondynamic.scss","../../../../code-splitting/nondynamic2.scss","../../../../code-splitting/sub/first.scss","../../../../code-splitting/nested-script.scss","../../../../code-splitting/partial.css","../../../../code-splitting/first.scss","../../../../code-splitting/second.scss","../../../../code-splitting/other-script.scss"],"names":[],"mappings":"AAAA;EACE,aAAA;AACF;ACFA;EACE,cAAA;AACF;ACFA;EACE,cAAA;AACF;ACFA;EACE,eAAA;AACF;ACFA;EACE,kBAAA;AACF;ACFA;EACE,eAAA;AACF;ACFA;EACE,YAAA;AACF;ACFA;EACE,oBAAA;AACF;ACFA;EACE,gBAAgB;AAClB;ACAA;EACE,UAAA;AAAF;ACHA;EACE,gBAAA;AACF;ACFA;EACE,YAAA;AACF","file":"extracted-DLVyn32M.css","sourcesContent":[".third {\\n  color: maroon;\\n}\\n",".thirdtwo {\\n  color: hotpink;\\n}\\n",".fourth {\\n  color: magenta;\\n}\\n",".fourthtwo {\\n  color: honeydew;\\n}\\n",".nondynamic {\\n  color: deepskyblue;\\n}\\n",".nondynamic2 {\\n  color: deeppink;\\n}\\n",".first_sub {\\n  color: black;\\n}\\n",".nested-script {\\n  color: rebeccapurple;\\n}\\n",".partial {\\n  color: rosybrown;\\n}\\n","@import \\"./partial.css\\";\\n\\n.first {\\n  color: red;\\n}\\n",".second {\\n  color: royalblue;\\n}\\n",".other-script {\\n  color: wheat;\\n}\\n"]}"`;
+exports[`code-splitting manual-chunks-single: map 1`] = `"{"version":3,"sources":["../../../../code-splitting/sub/first.scss","../../../../code-splitting/third.scss","../../../../code-splitting/thirdtwo.scss","../../../../code-splitting/fourth.scss","../../../../code-splitting/fourthtwo.scss","../../../../code-splitting/nondynamic.scss","../../../../code-splitting/nondynamic2.scss","../../../../code-splitting/nested-script.scss","../../../../code-splitting/partial.css","../../../../code-splitting/first.scss","../../../../code-splitting/second.scss","../../../../code-splitting/other-script.scss"],"names":[],"mappings":"AAAA;EACE,YAAA;AACF;ACFA;EACE,aAAA;AACF;ACFA;EACE,cAAA;AACF;ACFA;EACE,cAAA;AACF;ACFA;EACE,eAAA;AACF;ACFA;EACE,kBAAA;AACF;ACFA;EACE,eAAA;AACF;ACFA;EACE,oBAAA;AACF;ACFA;EACE,gBAAA;ACCF;;AAAA;EACE,UAAA;AAGF;ACNA;EACE,gBAAA;AACF;ACFA;EACE,YAAA;AACF","file":"extracted-D8i0s9s9.css","sourcesContent":[".first_sub {\\n  color: black;\\n}\\n",".third {\\n  color: maroon;\\n}\\n",".thirdtwo {\\n  color: hotpink;\\n}\\n",".fourth {\\n  color: magenta;\\n}\\n",".fourthtwo {\\n  color: honeydew;\\n}\\n",".nondynamic {\\n  color: deepskyblue;\\n}\\n",".nondynamic2 {\\n  color: deeppink;\\n}\\n",".nested-script {\\n  color: rebeccapurple;\\n}\\n",".partial {\\n  color: rosybrown;\\n}\\n","@use \\"./partial.css\\";\\n\\n.first {\\n  color: red;\\n}\\n",".second {\\n  color: royalblue;\\n}\\n",".other-script {\\n  color: wheat;\\n}\\n"]}"`;
 
 exports[`code-splitting multi-entry: css 1`] = `
 ".first_partial {
@@ -1170,6 +1194,8 @@ exports[`code-splitting multi-entry: js 2`] = `
 exports[`code-splitting multi-entry: js 3`] = `
 "import './index-BoTU-xWk.js';
 
+var modules_e919fe0c = {"third":"third_third"};
+
 var modules_d55e0e9b = {"fourth":"fourth_fourth"};
 
 (async () => {
@@ -1179,12 +1205,14 @@ var modules_d55e0e9b = {"fourth":"fourth_fourth"};
   console.log(first, second, otherScript);
 })();
 
-console.log(modules_d55e0e9b);
+console.log(modules_e919fe0c, modules_d55e0e9b);
 "
 `;
 
 exports[`code-splitting multi-entry: js 4`] = `
 "import './index-BoTU-xWk.js';
+
+var modules_adf0e8cf = {"thirdtwo":"thirdtwo_thirdtwo"};
 
 var modules_3ede29d3 = {"fourthtwo":"fourthtwo_fourthtwo"};
 
@@ -1195,7 +1223,7 @@ var modules_3ede29d3 = {"fourthtwo":"fourthtwo_fourthtwo"};
   console.log(first, second, otherScript);
 })();
 
-console.log(modules_3ede29d3);
+console.log(modules_adf0e8cf, modules_3ede29d3);
 "
 `;
 
@@ -1299,6 +1327,8 @@ exports[`code-splitting multi-entry-single: js 2`] = `
 exports[`code-splitting multi-entry-single: js 3`] = `
 "import './index-BoTU-xWk.js';
 
+var modules_e919fe0c = {"third":"third_third"};
+
 var modules_d55e0e9b = {"fourth":"fourth_fourth"};
 
 (async () => {
@@ -1308,12 +1338,14 @@ var modules_d55e0e9b = {"fourth":"fourth_fourth"};
   console.log(first, second, otherScript);
 })();
 
-console.log(modules_d55e0e9b);
+console.log(modules_e919fe0c, modules_d55e0e9b);
 "
 `;
 
 exports[`code-splitting multi-entry-single: js 4`] = `
 "import './index-BoTU-xWk.js';
+
+var modules_adf0e8cf = {"thirdtwo":"thirdtwo_thirdtwo"};
 
 var modules_3ede29d3 = {"fourthtwo":"fourthtwo_fourthtwo"};
 
@@ -1324,7 +1356,7 @@ var modules_3ede29d3 = {"fourthtwo":"fourthtwo_fourthtwo"};
   console.log(first, second, otherScript);
 })();
 
-console.log(modules_3ede29d3);
+console.log(modules_adf0e8cf, modules_3ede29d3);
 "
 `;
 
@@ -1441,6 +1473,13 @@ exports[`code-splitting preserve-modules: css 9`] = `
 /*# sourceMappingURL=index-CbxePgMx.css.map */"
 `;
 
+exports[`code-splitting preserve-modules: css 10`] = `
+".third_third {
+  color: maroon;
+}
+/*# sourceMappingURL=third.scss-CWGg6efh.css.map */"
+`;
+
 exports[`code-splitting preserve-modules: js 1`] = `
 "var css = ".first_partial {\\n  color: rosybrown;\\n}\\n\\n.first_first {\\n  color: red;\\n}";
 var modules_efa96bb5 = {"partial":"first_partial","first":"first_first"};
@@ -1457,7 +1496,8 @@ export { modules_d55e0e9b as default };
 `;
 
 exports[`code-splitting preserve-modules: js 3`] = `
-"import modules_d55e0e9b from './fourth.scss.js';
+"import modules_e919fe0c from './third.scss.js';
+import modules_d55e0e9b from './fourth.scss.js';
 import './sub/index.js';
 
 (async () => {
@@ -1467,7 +1507,7 @@ import './sub/index.js';
   console.log(first, second, otherScript);
 })();
 
-console.log(modules_d55e0e9b);
+console.log(modules_e919fe0c, modules_d55e0e9b);
 "
 `;
 
@@ -1517,6 +1557,13 @@ exports[`code-splitting preserve-modules: js 10`] = `
 "
 `;
 
+exports[`code-splitting preserve-modules: js 11`] = `
+"var modules_e919fe0c = {"third":"third_third"};
+
+export { modules_e919fe0c as default };
+"
+`;
+
 exports[`code-splitting preserve-modules: map 1`] = `"{"version":3,"sources":["../../../../code-splitting/partial.css","../../../../code-splitting/first.scss"],"names":[],"mappings":"AAAA;EACE,gBAAA;ACCF;;AAAA;EACE,UAAA;AAGF","file":"first.scss-CinPz4ld.css","sourcesContent":[".partial {\\n  color: rosybrown;\\n}\\n","@use \\"./partial.css\\";\\n\\n.first {\\n  color: red;\\n}\\n"]}"`;
 
 exports[`code-splitting preserve-modules: map 2`] = `"{"version":3,"sources":["../../../../code-splitting/fourth.scss"],"names":[],"mappings":"AAAA;EACE,cAAA;AACF","file":"fourth.scss-CDnly6Q_.css","sourcesContent":[".fourth {\\n  color: magenta;\\n}\\n"]}"`;
@@ -1534,6 +1581,8 @@ exports[`code-splitting preserve-modules: map 7`] = `"{"version":3,"sources":[".
 exports[`code-splitting preserve-modules: map 8`] = `"{"version":3,"sources":["../../../../code-splitting/second.scss"],"names":[],"mappings":"AAAA;EACE,gBAAA;AACF","file":"second.scss-CRT7B2yF.css","sourcesContent":[".second {\\n  color: royalblue;\\n}\\n"]}"`;
 
 exports[`code-splitting preserve-modules: map 9`] = `"{"version":3,"sources":["../../../../../code-splitting/sub/first.scss"],"names":[],"mappings":"AAAA;EACE,YAAA;AACF","file":"index-CbxePgMx.css","sourcesContent":[".first_sub {\\n  color: black;\\n}\\n"]}"`;
+
+exports[`code-splitting preserve-modules: map 10`] = `"{"version":3,"sources":["../../../../code-splitting/third.scss"],"names":[],"mappings":"AAAA;EACE,aAAA;AACF","file":"third.scss-CWGg6efh.css","sourcesContent":[".third {\\n  color: maroon;\\n}\\n"]}"`;
 
 exports[`code-splitting preserve-modules-multi-entry: css 1`] = `
 ".first_partial {
@@ -1637,6 +1686,20 @@ exports[`code-splitting preserve-modules-multi-entry: css 11`] = `
 /*# sourceMappingURL=index-CbxePgMx.css.map */"
 `;
 
+exports[`code-splitting preserve-modules-multi-entry: css 12`] = `
+".third_third {
+  color: maroon;
+}
+/*# sourceMappingURL=third.scss-CWGg6efh.css.map */"
+`;
+
+exports[`code-splitting preserve-modules-multi-entry: css 13`] = `
+".thirdtwo_thirdtwo {
+  color: hotpink;
+}
+/*# sourceMappingURL=thirdtwo.scss-BoO2WXkp.css.map */"
+`;
+
 exports[`code-splitting preserve-modules-multi-entry: js 1`] = `
 "var css = ".first_partial {\\n  color: rosybrown;\\n}\\n\\n.first_first {\\n  color: red;\\n}";
 var modules_efa96bb5 = {"partial":"first_partial","first":"first_first"};
@@ -1660,7 +1723,8 @@ export { modules_3ede29d3 as default };
 `;
 
 exports[`code-splitting preserve-modules-multi-entry: js 4`] = `
-"import modules_d55e0e9b from './fourth.scss.js';
+"import modules_e919fe0c from './third.scss.js';
+import modules_d55e0e9b from './fourth.scss.js';
 import './sub/index.js';
 
 (async () => {
@@ -1670,12 +1734,13 @@ import './sub/index.js';
   console.log(first, second, otherScript);
 })();
 
-console.log(modules_d55e0e9b);
+console.log(modules_e919fe0c, modules_d55e0e9b);
 "
 `;
 
 exports[`code-splitting preserve-modules-multi-entry: js 5`] = `
-"import modules_3ede29d3 from './fourthtwo.scss.js';
+"import modules_adf0e8cf from './thirdtwo.scss.js';
+import modules_3ede29d3 from './fourthtwo.scss.js';
 import './sub/index.js';
 
 (async () => {
@@ -1685,7 +1750,7 @@ import './sub/index.js';
   console.log(first, second, otherScript);
 })();
 
-console.log(modules_3ede29d3);
+console.log(modules_adf0e8cf, modules_3ede29d3);
 "
 `;
 
@@ -1735,6 +1800,20 @@ exports[`code-splitting preserve-modules-multi-entry: js 12`] = `
 "
 `;
 
+exports[`code-splitting preserve-modules-multi-entry: js 13`] = `
+"var modules_e919fe0c = {"third":"third_third"};
+
+export { modules_e919fe0c as default };
+"
+`;
+
+exports[`code-splitting preserve-modules-multi-entry: js 14`] = `
+"var modules_adf0e8cf = {"thirdtwo":"thirdtwo_thirdtwo"};
+
+export { modules_adf0e8cf as default };
+"
+`;
+
 exports[`code-splitting preserve-modules-multi-entry: map 1`] = `"{"version":3,"sources":["../../../../code-splitting/partial.css","../../../../code-splitting/first.scss"],"names":[],"mappings":"AAAA;EACE,gBAAA;ACCF;;AAAA;EACE,UAAA;AAGF","file":"first.scss-CinPz4ld.css","sourcesContent":[".partial {\\n  color: rosybrown;\\n}\\n","@use \\"./partial.css\\";\\n\\n.first {\\n  color: red;\\n}\\n"]}"`;
 
 exports[`code-splitting preserve-modules-multi-entry: map 2`] = `"{"version":3,"sources":["../../../../code-splitting/fourth.scss"],"names":[],"mappings":"AAAA;EACE,cAAA;AACF","file":"fourth.scss-CDnly6Q_.css","sourcesContent":[".fourth {\\n  color: magenta;\\n}\\n"]}"`;
@@ -1757,11 +1836,12 @@ exports[`code-splitting preserve-modules-multi-entry: map 10`] = `"{"version":3,
 
 exports[`code-splitting preserve-modules-multi-entry: map 11`] = `"{"version":3,"sources":["../../../../../code-splitting/sub/first.scss"],"names":[],"mappings":"AAAA;EACE,YAAA;AACF","file":"index-CbxePgMx.css","sourcesContent":[".first_sub {\\n  color: black;\\n}\\n"]}"`;
 
+exports[`code-splitting preserve-modules-multi-entry: map 12`] = `"{"version":3,"sources":["../../../../code-splitting/third.scss"],"names":[],"mappings":"AAAA;EACE,aAAA;AACF","file":"third.scss-CWGg6efh.css","sourcesContent":[".third {\\n  color: maroon;\\n}\\n"]}"`;
+
+exports[`code-splitting preserve-modules-multi-entry: map 13`] = `"{"version":3,"sources":["../../../../code-splitting/thirdtwo.scss"],"names":[],"mappings":"AAAA;EACE,cAAA;AACF","file":"thirdtwo.scss-BoO2WXkp.css","sourcesContent":[".thirdtwo {\\n  color: hotpink;\\n}\\n"]}"`;
+
 exports[`code-splitting preserve-modules-single: css 1`] = `
-".third_third {
-  color: maroon;
-}
-.first_partial {
+".first_partial {
   color: rosybrown;
 }
 
@@ -1773,6 +1853,9 @@ exports[`code-splitting preserve-modules-single: css 1`] = `
 }
 .otherScript_otherScript {
   color: wheat;
+}
+.third_third {
+  color: maroon;
 }
 .fourth_fourth {
   color: magenta;
@@ -1789,7 +1872,7 @@ exports[`code-splitting preserve-modules-single: css 1`] = `
 .nondynamic2_nondynamic2 {
   color: deeppink;
 }
-/*# sourceMappingURL=extracted-DKvszpz9.css.map */"
+/*# sourceMappingURL=extracted-DgOIrfgf.css.map */"
 `;
 
 exports[`code-splitting preserve-modules-single: js 1`] = `
@@ -1808,7 +1891,8 @@ export { modules_d55e0e9b as default };
 `;
 
 exports[`code-splitting preserve-modules-single: js 3`] = `
-"import modules_d55e0e9b from './fourth.scss.js';
+"import modules_e919fe0c from './third.scss.js';
+import modules_d55e0e9b from './fourth.scss.js';
 import './sub/index.js';
 
 (async () => {
@@ -1818,7 +1902,7 @@ import './sub/index.js';
   console.log(first, second, otherScript);
 })();
 
-console.log(modules_d55e0e9b);
+console.log(modules_e919fe0c, modules_d55e0e9b);
 "
 `;
 
@@ -1868,7 +1952,14 @@ exports[`code-splitting preserve-modules-single: js 10`] = `
 "
 `;
 
-exports[`code-splitting preserve-modules-single: map 1`] = `"{"version":3,"sources":["../../../../code-splitting/third.scss","../../../../code-splitting/partial.css","../../../../code-splitting/first.scss","../../../../code-splitting/second.scss","../../../../code-splitting/other-script.scss","../../../../code-splitting/fourth.scss","../../../../code-splitting/sub/first.scss","../../../../code-splitting/nested-script.scss","../../../../code-splitting/nondynamic.scss","../../../../code-splitting/nondynamic2.scss"],"names":[],"mappings":"AAAA;EACE,aAAA;AACF;ACFA;EACE,gBAAA;ACCF;;AAAA;EACE,UAAA;AAGF;ACNA;EACE,gBAAA;AACF;ACFA;EACE,YAAA;AACF;ACFA;EACE,cAAA;AACF;ACFA;EACE,YAAA;AACF;ACFA;EACE,oBAAA;AACF;ACFA;EACE,kBAAA;AACF;ACFA;EACE,eAAA;AACF","file":"extracted-DKvszpz9.css","sourcesContent":[".third {\\n  color: maroon;\\n}\\n",".partial {\\n  color: rosybrown;\\n}\\n","@use \\"./partial.css\\";\\n\\n.first {\\n  color: red;\\n}\\n",".second {\\n  color: royalblue;\\n}\\n",".other-script {\\n  color: wheat;\\n}\\n",".fourth {\\n  color: magenta;\\n}\\n",".first_sub {\\n  color: black;\\n}\\n",".nested-script {\\n  color: rebeccapurple;\\n}\\n",".nondynamic {\\n  color: deepskyblue;\\n}\\n",".nondynamic2 {\\n  color: deeppink;\\n}\\n"]}"`;
+exports[`code-splitting preserve-modules-single: js 11`] = `
+"var modules_e919fe0c = {"third":"third_third"};
+
+export { modules_e919fe0c as default };
+"
+`;
+
+exports[`code-splitting preserve-modules-single: map 1`] = `"{"version":3,"sources":["../../../../code-splitting/partial.css","../../../../code-splitting/first.scss","../../../../code-splitting/second.scss","../../../../code-splitting/other-script.scss","../../../../code-splitting/third.scss","../../../../code-splitting/fourth.scss","../../../../code-splitting/sub/first.scss","../../../../code-splitting/nested-script.scss","../../../../code-splitting/nondynamic.scss","../../../../code-splitting/nondynamic2.scss"],"names":[],"mappings":"AAAA;EACE,gBAAA;ACCF;;AAAA;EACE,UAAA;AAGF;ACNA;EACE,gBAAA;AACF;ACFA;EACE,YAAA;AACF;ACFA;EACE,aAAA;AACF;ACFA;EACE,cAAA;AACF;ACFA;EACE,YAAA;AACF;ACFA;EACE,oBAAA;AACF;ACFA;EACE,kBAAA;AACF;ACFA;EACE,eAAA;AACF","file":"extracted-DgOIrfgf.css","sourcesContent":[".partial {\\n  color: rosybrown;\\n}\\n","@use \\"./partial.css\\";\\n\\n.first {\\n  color: red;\\n}\\n",".second {\\n  color: royalblue;\\n}\\n",".other-script {\\n  color: wheat;\\n}\\n",".third {\\n  color: maroon;\\n}\\n",".fourth {\\n  color: magenta;\\n}\\n",".first_sub {\\n  color: black;\\n}\\n",".nested-script {\\n  color: rebeccapurple;\\n}\\n",".nondynamic {\\n  color: deepskyblue;\\n}\\n",".nondynamic2 {\\n  color: deeppink;\\n}\\n"]}"`;
 
 exports[`code-splitting single: css 1`] = `
 ".third_third {
@@ -1914,7 +2005,9 @@ export { css, modules_efa96bb5 as default };
 `;
 
 exports[`code-splitting single: js 2`] = `
-"var modules_d55e0e9b = {"fourth":"fourth_fourth"};
+"var modules_e919fe0c = {"third":"third_third"};
+
+var modules_d55e0e9b = {"fourth":"fourth_fourth"};
 
 console.log("sub");
 
@@ -1925,7 +2018,7 @@ console.log("sub");
   console.log(first, second, otherScript);
 })();
 
-console.log(modules_d55e0e9b);
+console.log(modules_e919fe0c, modules_d55e0e9b);
 "
 `;
 
@@ -2020,7 +2113,9 @@ export { css, modules_efa96bb5 as default };
 `;
 
 exports[`code-splitting true: js 2`] = `
-"var modules_d55e0e9b = {"fourth":"fourth_fourth"};
+"var modules_e919fe0c = {"third":"third_third"};
+
+var modules_d55e0e9b = {"fourth":"fourth_fourth"};
 
 console.log("sub");
 
@@ -2031,7 +2126,7 @@ console.log("sub");
   console.log(first, second, otherScript);
 })();
 
-console.log(modules_d55e0e9b);
+console.log(modules_e919fe0c, modules_d55e0e9b);
 "
 `;
 
@@ -2106,6 +2201,7 @@ exports[`emit true: js 1`] = `
 const styles = css\`main {
   display: -webkit-box;
   display: -webkit-flex;
+  display: -moz-box;
   display: flex;
 }
 \`;
@@ -2551,8 +2647,8 @@ function injector_3b481dac (css, options) {
     var styleTag = document.createElement("style");
     styleTag.setAttribute("type", "text/css");
     if (options.attributes) {
-      var k = Object.keys(options.attributes);
-      for (var i = 0; i < k.length; i++) {
+      const k = Object.keys(options.attributes);
+      for (let i = 0; i < k.length; i++) {
         styleTag.setAttribute(k[i], options.attributes[k[i]]);
       }
     }
@@ -2565,14 +2661,14 @@ function injector_3b481dac (css, options) {
   var styleTag;
 
   if (singleTag) {
-    var id = containers.indexOf(container);
+    let id = containers.indexOf(container);
 
     if (id === -1) {
       id = containers.push(container) - 1;
       styleTags[id] = {};
     }
 
-    if (styleTags[id] && styleTags[id][position]) {
+    if (styleTags[id]?.[position]) {
       styleTag = styleTags[id][position];
     } else {
       styleTag = styleTags[id][position] = createStyleTag();
@@ -2643,8 +2739,8 @@ function injector_3b481dac (css, options) {
     var styleTag = document.createElement("style");
     styleTag.setAttribute("type", "text/css");
     if (options.attributes) {
-      var k = Object.keys(options.attributes);
-      for (var i = 0; i < k.length; i++) {
+      const k = Object.keys(options.attributes);
+      for (let i = 0; i < k.length; i++) {
         styleTag.setAttribute(k[i], options.attributes[k[i]]);
       }
     }
@@ -2657,14 +2753,14 @@ function injector_3b481dac (css, options) {
   var styleTag;
 
   if (singleTag) {
-    var id = containers.indexOf(container);
+    let id = containers.indexOf(container);
 
     if (id === -1) {
       id = containers.push(container) - 1;
       styleTags[id] = {};
     }
 
-    if (styleTags[id] && styleTags[id][position]) {
+    if (styleTags[id]?.[position]) {
       styleTag = styleTags[id][position];
     } else {
       styleTag = styleTags[id][position] = createStyleTag();
@@ -2718,8 +2814,8 @@ function injector_3b481dac (css, options) {
     var styleTag = document.createElement("style");
     styleTag.setAttribute("type", "text/css");
     if (options.attributes) {
-      var k = Object.keys(options.attributes);
-      for (var i = 0; i < k.length; i++) {
+      const k = Object.keys(options.attributes);
+      for (let i = 0; i < k.length; i++) {
         styleTag.setAttribute(k[i], options.attributes[k[i]]);
       }
     }
@@ -2732,14 +2828,14 @@ function injector_3b481dac (css, options) {
   var styleTag;
 
   if (singleTag) {
-    var id = containers.indexOf(container);
+    let id = containers.indexOf(container);
 
     if (id === -1) {
       id = containers.push(container) - 1;
       styleTags[id] = {};
     }
 
-    if (styleTags[id] && styleTags[id][position]) {
+    if (styleTags[id]?.[position]) {
       styleTag = styleTags[id][position];
     } else {
       styleTag = styleTags[id][position] = createStyleTag();
@@ -2929,8 +3025,8 @@ function injector_3b481dac (css, options) {
     var styleTag = document.createElement("style");
     styleTag.setAttribute("type", "text/css");
     if (options.attributes) {
-      var k = Object.keys(options.attributes);
-      for (var i = 0; i < k.length; i++) {
+      const k = Object.keys(options.attributes);
+      for (let i = 0; i < k.length; i++) {
         styleTag.setAttribute(k[i], options.attributes[k[i]]);
       }
     }
@@ -2943,14 +3039,14 @@ function injector_3b481dac (css, options) {
   var styleTag;
 
   if (singleTag) {
-    var id = containers.indexOf(container);
+    let id = containers.indexOf(container);
 
     if (id === -1) {
       id = containers.push(container) - 1;
       styleTags[id] = {};
     }
 
-    if (styleTags[id] && styleTags[id][position]) {
+    if (styleTags[id]?.[position]) {
       styleTag = styleTags[id][position];
     } else {
       styleTag = styleTags[id][position] = createStyleTag();
@@ -3021,8 +3117,8 @@ function injector_ed8d1646 (css, options) {
     var styleTag = document.createElement("style");
     styleTag.setAttribute("type", "text/css");
     if (options.attributes) {
-      var k = Object.keys(options.attributes);
-      for (var i = 0; i < k.length; i++) {
+      const k = Object.keys(options.attributes);
+      for (let i = 0; i < k.length; i++) {
         styleTag.setAttribute(k[i], options.attributes[k[i]]);
       }
     }
@@ -3035,14 +3131,14 @@ function injector_ed8d1646 (css, options) {
   var styleTag;
 
   if (singleTag) {
-    var id = containers.indexOf(container);
+    let id = containers.indexOf(container);
 
     if (id === -1) {
       id = containers.push(container) - 1;
       styleTags[id] = {};
     }
 
-    if (styleTags[id] && styleTags[id][position]) {
+    if (styleTags[id]?.[position]) {
       styleTag = styleTags[id][position];
     } else {
       styleTag = styleTags[id][position] = createStyleTag();
@@ -3114,8 +3210,8 @@ function injector_ed8d1646 (css, options) {
     var styleTag = document.createElement("style");
     styleTag.setAttribute("type", "text/css");
     if (options.attributes) {
-      var k = Object.keys(options.attributes);
-      for (var i = 0; i < k.length; i++) {
+      const k = Object.keys(options.attributes);
+      for (let i = 0; i < k.length; i++) {
         styleTag.setAttribute(k[i], options.attributes[k[i]]);
       }
     }
@@ -3128,14 +3224,14 @@ function injector_ed8d1646 (css, options) {
   var styleTag;
 
   if (singleTag) {
-    var id = containers.indexOf(container);
+    let id = containers.indexOf(container);
 
     if (id === -1) {
       id = containers.push(container) - 1;
       styleTags[id] = {};
     }
 
-    if (styleTags[id] && styleTags[id][position]) {
+    if (styleTags[id]?.[position]) {
       styleTag = styleTags[id][position];
     } else {
       styleTag = styleTags[id][position] = createStyleTag();
@@ -3204,8 +3300,8 @@ function injector_ed8d1646 (css, options) {
     var styleTag = document.createElement("style");
     styleTag.setAttribute("type", "text/css");
     if (options.attributes) {
-      var k = Object.keys(options.attributes);
-      for (var i = 0; i < k.length; i++) {
+      const k = Object.keys(options.attributes);
+      for (let i = 0; i < k.length; i++) {
         styleTag.setAttribute(k[i], options.attributes[k[i]]);
       }
     }
@@ -3218,14 +3314,14 @@ function injector_ed8d1646 (css, options) {
   var styleTag;
 
   if (singleTag) {
-    var id = containers.indexOf(container);
+    let id = containers.indexOf(container);
 
     if (id === -1) {
       id = containers.push(container) - 1;
       styleTags[id] = {};
     }
 
-    if (styleTags[id] && styleTags[id][position]) {
+    if (styleTags[id]?.[position]) {
       styleTag = styleTags[id][position];
     } else {
       styleTag = styleTags[id][position] = createStyleTag();
@@ -3293,8 +3389,8 @@ function injector_ed8d1646 (css, options) {
     var styleTag = document.createElement("style");
     styleTag.setAttribute("type", "text/css");
     if (options.attributes) {
-      var k = Object.keys(options.attributes);
-      for (var i = 0; i < k.length; i++) {
+      const k = Object.keys(options.attributes);
+      for (let i = 0; i < k.length; i++) {
         styleTag.setAttribute(k[i], options.attributes[k[i]]);
       }
     }
@@ -3307,14 +3403,14 @@ function injector_ed8d1646 (css, options) {
   var styleTag;
 
   if (singleTag) {
-    var id = containers.indexOf(container);
+    let id = containers.indexOf(container);
 
     if (id === -1) {
       id = containers.push(container) - 1;
       styleTags[id] = {};
     }
 
-    if (styleTags[id] && styleTags[id][position]) {
+    if (styleTags[id]?.[position]) {
       styleTag = styleTags[id][position];
     } else {
       styleTag = styleTags[id][position] = createStyleTag();
@@ -3522,8 +3618,8 @@ function injector_d0a569a1 (css, options) {
     var styleTag = document.createElement("style");
     styleTag.setAttribute("type", "text/css");
     if (options.attributes) {
-      var k = Object.keys(options.attributes);
-      for (var i = 0; i < k.length; i++) {
+      const k = Object.keys(options.attributes);
+      for (let i = 0; i < k.length; i++) {
         styleTag.setAttribute(k[i], options.attributes[k[i]]);
       }
     }
@@ -3536,14 +3632,14 @@ function injector_d0a569a1 (css, options) {
   var styleTag;
 
   if (singleTag) {
-    var id = containers.indexOf(container);
+    let id = containers.indexOf(container);
 
     if (id === -1) {
       id = containers.push(container) - 1;
       styleTags[id] = {};
     }
 
-    if (styleTags[id] && styleTags[id][position]) {
+    if (styleTags[id]?.[position]) {
       styleTag = styleTags[id][position];
     } else {
       styleTag = styleTags[id][position] = createStyleTag();
@@ -3611,8 +3707,8 @@ function injector_d9f9689a (css, options) {
     var styleTag = document.createElement("style");
     styleTag.setAttribute("type", "text/css");
     if (options.attributes) {
-      var k = Object.keys(options.attributes);
-      for (var i = 0; i < k.length; i++) {
+      const k = Object.keys(options.attributes);
+      for (let i = 0; i < k.length; i++) {
         styleTag.setAttribute(k[i], options.attributes[k[i]]);
       }
     }
@@ -3625,14 +3721,14 @@ function injector_d9f9689a (css, options) {
   var styleTag;
 
   if (singleTag) {
-    var id = containers.indexOf(container);
+    let id = containers.indexOf(container);
 
     if (id === -1) {
       id = containers.push(container) - 1;
       styleTags[id] = {};
     }
 
-    if (styleTags[id] && styleTags[id][position]) {
+    if (styleTags[id]?.[position]) {
       styleTag = styleTags[id][position];
     } else {
       styleTag = styleTags[id][position] = createStyleTag();
@@ -3714,8 +3810,8 @@ function injector_d9f9689a (css, options) {
     var styleTag = document.createElement("style");
     styleTag.setAttribute("type", "text/css");
     if (options.attributes) {
-      var k = Object.keys(options.attributes);
-      for (var i = 0; i < k.length; i++) {
+      const k = Object.keys(options.attributes);
+      for (let i = 0; i < k.length; i++) {
         styleTag.setAttribute(k[i], options.attributes[k[i]]);
       }
     }
@@ -3728,14 +3824,14 @@ function injector_d9f9689a (css, options) {
   var styleTag;
 
   if (singleTag) {
-    var id = containers.indexOf(container);
+    let id = containers.indexOf(container);
 
     if (id === -1) {
       id = containers.push(container) - 1;
       styleTags[id] = {};
     }
 
-    if (styleTags[id] && styleTags[id][position]) {
+    if (styleTags[id]?.[position]) {
       styleTag = styleTags[id][position];
     } else {
       styleTag = styleTags[id][position] = createStyleTag();
@@ -3798,8 +3894,8 @@ function injector_d9f9689a (css, options) {
     var styleTag = document.createElement("style");
     styleTag.setAttribute("type", "text/css");
     if (options.attributes) {
-      var k = Object.keys(options.attributes);
-      for (var i = 0; i < k.length; i++) {
+      const k = Object.keys(options.attributes);
+      for (let i = 0; i < k.length; i++) {
         styleTag.setAttribute(k[i], options.attributes[k[i]]);
       }
     }
@@ -3812,14 +3908,14 @@ function injector_d9f9689a (css, options) {
   var styleTag;
 
   if (singleTag) {
-    var id = containers.indexOf(container);
+    let id = containers.indexOf(container);
 
     if (id === -1) {
       id = containers.push(container) - 1;
       styleTags[id] = {};
     }
 
-    if (styleTags[id] && styleTags[id][position]) {
+    if (styleTags[id]?.[position]) {
       styleTag = styleTags[id][position];
     } else {
       styleTag = styleTags[id][position] = createStyleTag();
@@ -3884,8 +3980,8 @@ function injector_c84cd8fc (css, options) {
     var styleTag = document.createElement("style");
     styleTag.setAttribute("type", "text/css");
     if (options.attributes) {
-      var k = Object.keys(options.attributes);
-      for (var i = 0; i < k.length; i++) {
+      const k = Object.keys(options.attributes);
+      for (let i = 0; i < k.length; i++) {
         styleTag.setAttribute(k[i], options.attributes[k[i]]);
       }
     }
@@ -3898,14 +3994,14 @@ function injector_c84cd8fc (css, options) {
   var styleTag;
 
   if (singleTag) {
-    var id = containers.indexOf(container);
+    let id = containers.indexOf(container);
 
     if (id === -1) {
       id = containers.push(container) - 1;
       styleTags[id] = {};
     }
 
-    if (styleTags[id] && styleTags[id][position]) {
+    if (styleTags[id]?.[position]) {
       styleTag = styleTags[id][position];
     } else {
       styleTag = styleTags[id][position] = createStyleTag();
@@ -3965,8 +4061,8 @@ function injector_c84cd8fc (css, options) {
     var styleTag = document.createElement("style");
     styleTag.setAttribute("type", "text/css");
     if (options.attributes) {
-      var k = Object.keys(options.attributes);
-      for (var i = 0; i < k.length; i++) {
+      const k = Object.keys(options.attributes);
+      for (let i = 0; i < k.length; i++) {
         styleTag.setAttribute(k[i], options.attributes[k[i]]);
       }
     }
@@ -3979,14 +4075,14 @@ function injector_c84cd8fc (css, options) {
   var styleTag;
 
   if (singleTag) {
-    var id = containers.indexOf(container);
+    let id = containers.indexOf(container);
 
     if (id === -1) {
       id = containers.push(container) - 1;
       styleTags[id] = {};
     }
 
-    if (styleTags[id] && styleTags[id][position]) {
+    if (styleTags[id]?.[position]) {
       styleTag = styleTags[id][position];
     } else {
       styleTag = styleTags[id][position] = createStyleTag();
@@ -4046,8 +4142,8 @@ function injector_c84cd8fc (css, options) {
     var styleTag = document.createElement("style");
     styleTag.setAttribute("type", "text/css");
     if (options.attributes) {
-      var k = Object.keys(options.attributes);
-      for (var i = 0; i < k.length; i++) {
+      const k = Object.keys(options.attributes);
+      for (let i = 0; i < k.length; i++) {
         styleTag.setAttribute(k[i], options.attributes[k[i]]);
       }
     }
@@ -4060,14 +4156,14 @@ function injector_c84cd8fc (css, options) {
   var styleTag;
 
   if (singleTag) {
-    var id = containers.indexOf(container);
+    let id = containers.indexOf(container);
 
     if (id === -1) {
       id = containers.push(container) - 1;
       styleTags[id] = {};
     }
 
-    if (styleTags[id] && styleTags[id][position]) {
+    if (styleTags[id]?.[position]) {
       styleTag = styleTags[id][position];
     } else {
       styleTag = styleTags[id][position] = createStyleTag();
@@ -4138,8 +4234,8 @@ function injector_ea22477b (css, options) {
     var styleTag = document.createElement("style");
     styleTag.setAttribute("type", "text/css");
     if (options.attributes) {
-      var k = Object.keys(options.attributes);
-      for (var i = 0; i < k.length; i++) {
+      const k = Object.keys(options.attributes);
+      for (let i = 0; i < k.length; i++) {
         styleTag.setAttribute(k[i], options.attributes[k[i]]);
       }
     }
@@ -4152,14 +4248,14 @@ function injector_ea22477b (css, options) {
   var styleTag;
 
   if (singleTag) {
-    var id = containers.indexOf(container);
+    let id = containers.indexOf(container);
 
     if (id === -1) {
       id = containers.push(container) - 1;
       styleTags[id] = {};
     }
 
-    if (styleTags[id] && styleTags[id][position]) {
+    if (styleTags[id]?.[position]) {
       styleTag = styleTags[id][position];
     } else {
       styleTag = styleTags[id][position] = createStyleTag();
@@ -4213,8 +4309,8 @@ function injector_f31f2858 (css, options) {
     var styleTag = document.createElement("style");
     styleTag.setAttribute("type", "text/css");
     if (options.attributes) {
-      var k = Object.keys(options.attributes);
-      for (var i = 0; i < k.length; i++) {
+      const k = Object.keys(options.attributes);
+      for (let i = 0; i < k.length; i++) {
         styleTag.setAttribute(k[i], options.attributes[k[i]]);
       }
     }
@@ -4227,14 +4323,14 @@ function injector_f31f2858 (css, options) {
   var styleTag;
 
   if (singleTag) {
-    var id = containers.indexOf(container);
+    let id = containers.indexOf(container);
 
     if (id === -1) {
       id = containers.push(container) - 1;
       styleTags[id] = {};
     }
 
-    if (styleTags[id] && styleTags[id][position]) {
+    if (styleTags[id]?.[position]) {
       styleTag = styleTags[id][position];
     } else {
       styleTag = styleTags[id][position] = createStyleTag();
@@ -4288,8 +4384,8 @@ function injector_f31f2858 (css, options) {
     var styleTag = document.createElement("style");
     styleTag.setAttribute("type", "text/css");
     if (options.attributes) {
-      var k = Object.keys(options.attributes);
-      for (var i = 0; i < k.length; i++) {
+      const k = Object.keys(options.attributes);
+      for (let i = 0; i < k.length; i++) {
         styleTag.setAttribute(k[i], options.attributes[k[i]]);
       }
     }
@@ -4302,14 +4398,14 @@ function injector_f31f2858 (css, options) {
   var styleTag;
 
   if (singleTag) {
-    var id = containers.indexOf(container);
+    let id = containers.indexOf(container);
 
     if (id === -1) {
       id = containers.push(container) - 1;
       styleTags[id] = {};
     }
 
-    if (styleTags[id] && styleTags[id][position]) {
+    if (styleTags[id]?.[position]) {
       styleTag = styleTags[id][position];
     } else {
       styleTag = styleTags[id][position] = createStyleTag();
@@ -4363,8 +4459,8 @@ function injector_ea22477b (css, options) {
     var styleTag = document.createElement("style");
     styleTag.setAttribute("type", "text/css");
     if (options.attributes) {
-      var k = Object.keys(options.attributes);
-      for (var i = 0; i < k.length; i++) {
+      const k = Object.keys(options.attributes);
+      for (let i = 0; i < k.length; i++) {
         styleTag.setAttribute(k[i], options.attributes[k[i]]);
       }
     }
@@ -4377,14 +4473,14 @@ function injector_ea22477b (css, options) {
   var styleTag;
 
   if (singleTag) {
-    var id = containers.indexOf(container);
+    let id = containers.indexOf(container);
 
     if (id === -1) {
       id = containers.push(container) - 1;
       styleTags[id] = {};
     }
 
-    if (styleTags[id] && styleTags[id][position]) {
+    if (styleTags[id]?.[position]) {
       styleTag = styleTags[id][position];
     } else {
       styleTag = styleTags[id][position] = createStyleTag();
@@ -4441,8 +4537,8 @@ function injector_ea22477b (css, options) {
     var styleTag = document.createElement("style");
     styleTag.setAttribute("type", "text/css");
     if (options.attributes) {
-      var k = Object.keys(options.attributes);
-      for (var i = 0; i < k.length; i++) {
+      const k = Object.keys(options.attributes);
+      for (let i = 0; i < k.length; i++) {
         styleTag.setAttribute(k[i], options.attributes[k[i]]);
       }
     }
@@ -4455,14 +4551,14 @@ function injector_ea22477b (css, options) {
   var styleTag;
 
   if (singleTag) {
-    var id = containers.indexOf(container);
+    let id = containers.indexOf(container);
 
     if (id === -1) {
       id = containers.push(container) - 1;
       styleTags[id] = {};
     }
 
-    if (styleTags[id] && styleTags[id][position]) {
+    if (styleTags[id]?.[position]) {
       styleTag = styleTags[id][position];
     } else {
       styleTag = styleTags[id][position] = createStyleTag();
@@ -4516,8 +4612,8 @@ function injector_f31f2858 (css, options) {
     var styleTag = document.createElement("style");
     styleTag.setAttribute("type", "text/css");
     if (options.attributes) {
-      var k = Object.keys(options.attributes);
-      for (var i = 0; i < k.length; i++) {
+      const k = Object.keys(options.attributes);
+      for (let i = 0; i < k.length; i++) {
         styleTag.setAttribute(k[i], options.attributes[k[i]]);
       }
     }
@@ -4530,14 +4626,14 @@ function injector_f31f2858 (css, options) {
   var styleTag;
 
   if (singleTag) {
-    var id = containers.indexOf(container);
+    let id = containers.indexOf(container);
 
     if (id === -1) {
       id = containers.push(container) - 1;
       styleTags[id] = {};
     }
 
-    if (styleTags[id] && styleTags[id][position]) {
+    if (styleTags[id]?.[position]) {
       styleTag = styleTags[id][position];
     } else {
       styleTag = styleTags[id][position] = createStyleTag();
@@ -4591,8 +4687,8 @@ function injector_3b481dac (css, options) {
     var styleTag = document.createElement("style");
     styleTag.setAttribute("type", "text/css");
     if (options.attributes) {
-      var k = Object.keys(options.attributes);
-      for (var i = 0; i < k.length; i++) {
+      const k = Object.keys(options.attributes);
+      for (let i = 0; i < k.length; i++) {
         styleTag.setAttribute(k[i], options.attributes[k[i]]);
       }
     }
@@ -4605,14 +4701,14 @@ function injector_3b481dac (css, options) {
   var styleTag;
 
   if (singleTag) {
-    var id = containers.indexOf(container);
+    let id = containers.indexOf(container);
 
     if (id === -1) {
       id = containers.push(container) - 1;
       styleTags[id] = {};
     }
 
-    if (styleTags[id] && styleTags[id][position]) {
+    if (styleTags[id]?.[position]) {
       styleTag = styleTags[id][position];
     } else {
       styleTag = styleTags[id][position] = createStyleTag();
@@ -4683,8 +4779,8 @@ function injector_3b481dac (css, options) {
     var styleTag = document.createElement("style");
     styleTag.setAttribute("type", "text/css");
     if (options.attributes) {
-      var k = Object.keys(options.attributes);
-      for (var i = 0; i < k.length; i++) {
+      const k = Object.keys(options.attributes);
+      for (let i = 0; i < k.length; i++) {
         styleTag.setAttribute(k[i], options.attributes[k[i]]);
       }
     }
@@ -4697,14 +4793,14 @@ function injector_3b481dac (css, options) {
   var styleTag;
 
   if (singleTag) {
-    var id = containers.indexOf(container);
+    let id = containers.indexOf(container);
 
     if (id === -1) {
       id = containers.push(container) - 1;
       styleTags[id] = {};
     }
 
-    if (styleTags[id] && styleTags[id][position]) {
+    if (styleTags[id]?.[position]) {
       styleTag = styleTags[id][position];
     } else {
       styleTag = styleTags[id][position] = createStyleTag();
@@ -4775,8 +4871,8 @@ function injector_3b481dac (css, options) {
     var styleTag = document.createElement("style");
     styleTag.setAttribute("type", "text/css");
     if (options.attributes) {
-      var k = Object.keys(options.attributes);
-      for (var i = 0; i < k.length; i++) {
+      const k = Object.keys(options.attributes);
+      for (let i = 0; i < k.length; i++) {
         styleTag.setAttribute(k[i], options.attributes[k[i]]);
       }
     }
@@ -4789,14 +4885,14 @@ function injector_3b481dac (css, options) {
   var styleTag;
 
   if (singleTag) {
-    var id = containers.indexOf(container);
+    let id = containers.indexOf(container);
 
     if (id === -1) {
       id = containers.push(container) - 1;
       styleTags[id] = {};
     }
 
-    if (styleTags[id] && styleTags[id][position]) {
+    if (styleTags[id]?.[position]) {
       styleTag = styleTags[id][position];
     } else {
       styleTag = styleTags[id][position] = createStyleTag();
@@ -4867,8 +4963,8 @@ function injector_3b481dac (css, options) {
     var styleTag = document.createElement("style");
     styleTag.setAttribute("type", "text/css");
     if (options.attributes) {
-      var k = Object.keys(options.attributes);
-      for (var i = 0; i < k.length; i++) {
+      const k = Object.keys(options.attributes);
+      for (let i = 0; i < k.length; i++) {
         styleTag.setAttribute(k[i], options.attributes[k[i]]);
       }
     }
@@ -4881,14 +4977,14 @@ function injector_3b481dac (css, options) {
   var styleTag;
 
   if (singleTag) {
-    var id = containers.indexOf(container);
+    let id = containers.indexOf(container);
 
     if (id === -1) {
       id = containers.push(container) - 1;
       styleTags[id] = {};
     }
 
-    if (styleTags[id] && styleTags[id][position]) {
+    if (styleTags[id]?.[position]) {
       styleTag = styleTags[id][position];
     } else {
       styleTag = styleTags[id][position] = createStyleTag();
@@ -4959,8 +5055,8 @@ function injector_3b481dac (css, options) {
     var styleTag = document.createElement("style");
     styleTag.setAttribute("type", "text/css");
     if (options.attributes) {
-      var k = Object.keys(options.attributes);
-      for (var i = 0; i < k.length; i++) {
+      const k = Object.keys(options.attributes);
+      for (let i = 0; i < k.length; i++) {
         styleTag.setAttribute(k[i], options.attributes[k[i]]);
       }
     }
@@ -4973,14 +5069,14 @@ function injector_3b481dac (css, options) {
   var styleTag;
 
   if (singleTag) {
-    var id = containers.indexOf(container);
+    let id = containers.indexOf(container);
 
     if (id === -1) {
       id = containers.push(container) - 1;
       styleTags[id] = {};
     }
 
-    if (styleTags[id] && styleTags[id][position]) {
+    if (styleTags[id]?.[position]) {
       styleTag = styleTags[id][position];
     } else {
       styleTag = styleTags[id][position] = createStyleTag();
@@ -5051,8 +5147,8 @@ function injector_3b481dac (css, options) {
     var styleTag = document.createElement("style");
     styleTag.setAttribute("type", "text/css");
     if (options.attributes) {
-      var k = Object.keys(options.attributes);
-      for (var i = 0; i < k.length; i++) {
+      const k = Object.keys(options.attributes);
+      for (let i = 0; i < k.length; i++) {
         styleTag.setAttribute(k[i], options.attributes[k[i]]);
       }
     }
@@ -5065,14 +5161,14 @@ function injector_3b481dac (css, options) {
   var styleTag;
 
   if (singleTag) {
-    var id = containers.indexOf(container);
+    let id = containers.indexOf(container);
 
     if (id === -1) {
       id = containers.push(container) - 1;
       styleTags[id] = {};
     }
 
-    if (styleTags[id] && styleTags[id][position]) {
+    if (styleTags[id]?.[position]) {
       styleTag = styleTags[id][position];
     } else {
       styleTag = styleTags[id][position] = createStyleTag();
@@ -5143,8 +5239,8 @@ function injector_045adddd (css, options) {
     var styleTag = document.createElement("style");
     styleTag.setAttribute("type", "text/css");
     if (options.attributes) {
-      var k = Object.keys(options.attributes);
-      for (var i = 0; i < k.length; i++) {
+      const k = Object.keys(options.attributes);
+      for (let i = 0; i < k.length; i++) {
         styleTag.setAttribute(k[i], options.attributes[k[i]]);
       }
     }
@@ -5157,14 +5253,14 @@ function injector_045adddd (css, options) {
   var styleTag;
 
   if (singleTag) {
-    var id = containers.indexOf(container);
+    let id = containers.indexOf(container);
 
     if (id === -1) {
       id = containers.push(container) - 1;
       styleTags[id] = {};
     }
 
-    if (styleTags[id] && styleTags[id][position]) {
+    if (styleTags[id]?.[position]) {
       styleTag = styleTags[id][position];
     } else {
       styleTag = styleTags[id][position] = createStyleTag();

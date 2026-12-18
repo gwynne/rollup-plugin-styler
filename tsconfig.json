@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "rootDir": ".",
     /* Basic Options */
     "target": "esnext",
     "module": "nodenext",
@@ -18,8 +19,6 @@
     "noUnusedParameters": true,
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
-    /* Paths */
-    "baseUrl": "."
   },
   "include": ["src/**/*.ts"],
   "exclude": ["node_modules/**/*"]
