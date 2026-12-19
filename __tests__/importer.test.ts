@@ -1,5 +1,6 @@
+import { describe, it, expect } from "@jest/globals";
 import postcss from "postcss";
-import type { ImportFile } from "src/loaders/postcss/import/resolve.js";
+import type { ImportFile } from "../src/loaders/postcss/import/resolve.js";
 import importer, { type ImportOptions } from "../src/loaders/postcss/import/index.js";
 import { fixture } from "./helpers/index.js";
 

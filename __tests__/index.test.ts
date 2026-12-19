@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/naming-convention */
-import fs from "fs-extra";
+import fs from "node:fs";
+import { beforeAll, test, expect } from "@jest/globals";
 import { rollup } from "rollup";
 import { litCss } from "../node_modules/rollup-plugin-lit-css/rollup-plugin-lit-css.js";
 import type { RawSourceMap } from "source-map-js";
@@ -8,7 +9,7 @@ import { humanlizePath } from "../src/utils/path.js";
 
 import { fixture, validateMany, write } from "./helpers/index.js";
 
-beforeAll(async () => fs.remove(fixture("dist")));
+beforeAll(async () => fs.rmSync(fixture("dist"), { recursive: true }));
 
 validateMany("basic", [
   {
@@ -711,9 +712,9 @@ test("on-extract-fn", async () => {
       },
     },
   });
-  for (const f of await res.js()) expect(f).toMatchSnapshot("js");
-  await expect(res.isCss()).resolves.toBeFalsy();
-  await expect(res.isMap()).resolves.toBeFalsy();
+  for (const f of res.js()) expect(f).toMatchSnapshot("js");
+  expect(res.isMap()).toBeFalsy();
+  expect(res.isCss()).toBeFalsy();
 });
 
 test("nested", async () => {
@@ -724,11 +725,11 @@ test("nested", async () => {
   });
   await bundle.write({ dir: outDir, assetFileNames: "this/is/nested/[name][extname]" });
   const outMap = `${outDir}/this/is/nested/index.css.map`;
-  await expect(fs.pathExists(outMap)).resolves.toBeTruthy();
-  const map = JSON.parse(await fs.readFile(outMap, "utf8")) as RawSourceMap;
+  expect(fs.existsSync(outMap)).toBeTruthy();
+  const map = JSON.parse(fs.readFileSync(outMap, "utf8")) as RawSourceMap;
   const inSource = `${outDir}/this/is/nested/${map.sources[0]}`;
-  await expect(fs.pathExists(inSource)).resolves.toBeTruthy();
-  const source = await fs.readFile(inSource, "utf8");
+  expect(fs.existsSync(inSource)).toBeTruthy();
+  const source = fs.readFileSync(inSource, "utf8");
   expect(map.sourcesContent?.[0]).toBe(source);
 });
 

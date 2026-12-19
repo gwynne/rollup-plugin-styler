@@ -145,7 +145,6 @@ export default (options: Options = {}): Plugin => {
       const emitted = opts.preserveModules
         ? chunks
         : chunks.filter(c => c.isEntry || c.isDynamicEntry);
-
       const emittedList: [string, string[]][] = [];
 
       const getExtractedData = async (name: string, ids: string[]): Promise<ExtractedData> => {
@@ -197,9 +196,9 @@ export default (options: Options = {}): Plugin => {
       const getImports = (chunk: OutputChunk): string[] => {
         const ids: string[] = [];
 
-        for (const module of Object.keys(chunk.modules)) {
+        for (const [module, moduleRaw] of Object.entries(chunk.modules).map(([id, m]) => [id, m.rawId])) {
           const traversed: Set<string> = new Set();
-          let current = [module];
+          let current = [moduleRaw];
           do {
             const imports: string[] = [];
             for (const id of current) {
@@ -209,14 +208,16 @@ export default (options: Options = {}): Plugin => {
                 continue;
               }
               traversed.add(id);
-              const i = this.getModuleInfo(id);
-              i && imports.push(...i.importedIds);
+              const i = this.getModuleInfo(module);
+              for (const im of i?.importedIds ?? []) {
+                const inf = this.getModuleInfo(im);
+                inf && imports.push(inf.rawId);
+              }
             }
             current = imports;
           } while (current.some(id => !loaders.isSupported(id)));
           ids.push(...current);
         }
-
         return ids;
       };
 

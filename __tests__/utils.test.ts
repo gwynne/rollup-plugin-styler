@@ -1,15 +1,16 @@
-import { jest } from "@jest/globals";
+import { jest, test, expect, describe } from "@jest/globals";
 import postcss from "postcss";
-import Loaders from "../src/loaders";
-import postcssNoop from "../src/loaders/postcss/noop";
-import loadSass from "../src/loaders/sass/load";
-import { ensurePCSSOption, ensurePCSSPlugins } from "../src/utils/options";
-import { mm, getMap, stripMap } from "../src/utils/sourcemap";
-import { humanlizePath } from "../src/utils/path";
+import Loaders from "../src/loaders/index.js";
+import type { LoaderContext } from "../src/loaders/types.js";
+import postcssNoop from "../src/loaders/postcss/noop.js";
+import loadSass from "../src/loaders/sass/load.js";
+import { ensurePCSSOption, ensurePCSSPlugins } from "../src/utils/options.js";
+import { mm, getMap, stripMap } from "../src/utils/sourcemap.js";
+import { humanlizePath } from "../src/utils/path.js";
 
-import { fixture } from "./helpers";
+import { fixture } from "./helpers/index.js";
 
-import loadModule from "../src/utils/load-module";
+import loadModule from "../src/utils/load-module.js";
 
 const genericFailure = () => {
   throw new Error("fail");

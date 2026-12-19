@@ -1,11 +1,13 @@
-import path from "path";
-import fs from "fs-extra";
+import fs from "node:fs";
+import path from "node:path";
 import { Plugin, rollup, InputOptions, OutputOptions } from "rollup";
 
 import styles from "../../src";
 import { Options } from "../../src/types";
 import { inferModeOption, inferSourceMapOption } from "../../src/utils/options";
 import { fileURLToPath } from "url";
+
+import { test, expect, describe } from "@jest/globals";
 
 const baseDir = path.dirname(fileURLToPath(import.meta.url));
 
@@ -20,18 +22,18 @@ export interface WriteData {
 }
 
 export interface WriteResult {
-  js: () => Promise<string[]>;
-  css: () => Promise<string[]>;
-  isCss: () => Promise<boolean>;
-  map: () => Promise<string[]>;
-  isMap: () => Promise<boolean>;
-  isFile: (file: string) => Promise<boolean>;
+  js: () => string[];
+  css: () => string[];
+  isCss: () => boolean;
+  map: () => string[];
+  isMap: () => boolean;
+  isFile: (file: string) => boolean;
 }
 
-async function pathExistsAll(files: string[]): Promise<boolean> {
+function pathExistsAll(files: string[]): boolean {
   if (files.length === 0) return false;
-  for await (const file of files) {
-    const exists = await fs.pathExists(file);
+  for (const file of files) {
+    const exists = fs.existsSync(file);
     if (!exists) return false;
   }
   return true;
@@ -78,12 +80,12 @@ export async function write(data: WriteData): Promise<WriteResult> {
     .sort();
 
   const res: WriteResult = {
-    js: async () => Promise.all(js.map(async f => fs.readFile(f, "utf8"))),
-    css: async () => Promise.all(css.map(async f => fs.readFile(f, "utf8"))),
-    isCss: async () => pathExistsAll(css),
-    map: async () => Promise.all(map.map(async f => fs.readFile(f, "utf8"))),
-    isMap: async () => pathExistsAll(map),
-    isFile: async file => fs.pathExists(path.join(outDir, file)),
+    js: () => js.map(f => fs.readFileSync(f, "utf8")),
+    css: () => css.map(f => fs.readFileSync(f, "utf8")),
+    isCss: () => pathExistsAll(css),
+    map: () => map.map(f => fs.readFileSync(f, "utf8")),
+    isMap: () => pathExistsAll(map),
+    isFile: file => fs.existsSync(path.join(outDir, file)),
   };
 
   return res;
@@ -105,23 +107,23 @@ export function validate(data: TestData): void {
 
     const res = await write(data);
 
-    for (const f of await res.js()) expect(f).toMatchSnapshot("js");
+    for (const f of res.js()) expect(f).toMatchSnapshot("js");
 
     const mode = inferModeOption(options.mode);
     if (mode.extract) {
-      await expect(res.isCss()).resolves.toBeTruthy();
-      for (const f of await res.css()) expect(f).toMatchSnapshot("css");
+      expect(res.isCss()).toBeTruthy();
+      for (const f of res.css()) expect(f).toMatchSnapshot("css");
     }
 
     const sourceMap = inferSourceMapOption(options.sourceMap);
     if (sourceMap && !sourceMap.inline) {
-      await expect(res.isMap()).resolves.toBe(Boolean(mode.extract));
-      for (const f of await res.map()) expect(f).toMatchSnapshot("map");
+      expect(res.isMap()).toBe(Boolean(mode.extract));
+      for (const f of res.map()) expect(f).toMatchSnapshot("map");
     } else {
-      await expect(res.isMap()).resolves.toBeFalsy();
+      expect(res.isMap()).toBeFalsy();
     }
 
-    for await (const f of data.files ?? []) await expect(res.isFile(f)).resolves.toBeTruthy();
+    for (const f of data.files ?? []) expect(res.isFile(f)).toBeTruthy();
   });
 }
 

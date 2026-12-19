@@ -1,4 +1,4 @@
-import fs from "fs-extra";
+import fs from "node:fs";
 import qs from "query-string";
 import { resolveAsync } from "../../../utils/resolve.js";
 
@@ -22,7 +22,7 @@ const resolve: UrlResolve = async (inputUrl, basedir) => {
   const from = await resolveAsync([url, `./${url}`], options);
   let urlQuery = qs.stringifyUrl({ url: "", query }, parseOptions);
   if (fragmentIdentifier) urlQuery += `#${fragmentIdentifier}`;
-  return { from, source: await fs.readFile(from), urlQuery };
+  return { from, source: fs.readFileSync(from), urlQuery };
 };
 
 export default resolve;

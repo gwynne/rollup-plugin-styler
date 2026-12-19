@@ -1,5 +1,5 @@
+import fs from "node:fs";
 import path from "node:path";
-import fs from "fs-extra";
 import type { RawSourceMap } from "source-map-js";
 import { normalizePath } from "../utils/path.js";
 import { mm } from "../utils/sourcemap.js";
@@ -42,14 +42,12 @@ const loader: Loader<StylusLoaderOptions> = {
     // We have to manually modify the `sourcesContent` field
     // since stylus compiler doesn't support it yet
     if (style.sourcemap?.sources && !style.sourcemap.sourcesContent) {
-      style.sourcemap.sourcesContent = await Promise.all(
-        style.sourcemap.sources.map(async source => {
-          const file = normalizePath(basePath, source);
-          const exists = await fs.pathExists(file);
-          if (!exists) return null as unknown as string;
-          return fs.readFile(file, "utf8");
-        }),
-      );
+      style.sourcemap.sourcesContent = style.sourcemap.sources.map(source => {
+        const file = normalizePath(basePath, source);
+        const exists = fs.existsSync(file);
+        if (!exists) return null as unknown as string;
+        return fs.readFileSync(file, "utf8");
+      });
     }
 
     map = mm(style.sourcemap as unknown as RawSourceMap).toString() ?? map;

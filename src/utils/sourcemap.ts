@@ -1,5 +1,5 @@
+import fs from "node:fs";
 import path from "node:path";
-import fs from "fs-extra";
 import { type RawSourceMap, SourceMapConsumer } from "source-map-js";
 import { dataURIRe } from "../loaders/postcss/common.js";
 import { isAbsolutePath, normalizePath, relativePath, resolvePath } from "./path.js";
@@ -16,9 +16,9 @@ export async function getMap(code: string, id?: string): Promise<string | undefi
 
   if (!id) throw new Error("Extracted map detected, but no ID is provided");
   const mapFileName = path.resolve(path.dirname(id), data);
-  const exists = await fs.pathExists(mapFileName);
+  const exists = fs.existsSync(mapFileName);
   if (!exists) return;
-  return fs.readFile(mapFileName, "utf8");
+  return fs.readFileSync(mapFileName, "utf8");
 }
 
 export const stripMap = (code: string): string =>

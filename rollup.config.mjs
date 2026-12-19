@@ -1,7 +1,5 @@
 import { readdirSync } from "node:fs";
-import { URL } from "node:url";
 import commonjs from "@rollup/plugin-commonjs";
-import json from "@rollup/plugin-json";
 import resolve from "@rollup/plugin-node-resolve";
 import replace from "@rollup/plugin-replace";
 import terser from "@rollup/plugin-terser";
@@ -11,7 +9,6 @@ import externals from "rollup-plugin-node-externals";
 import pkg from "./package.json" with { type: "json" };
 
 const extensions = [".ts", ".mjs", ".js", ".cjs", ".json"];
-const __dirname = new URL(".", import.meta.url).pathname;
 
 /** @type {import('rollup').RollupOptions[]} */
 const config = [
@@ -29,11 +26,10 @@ const config = [
         preventAssignment: true,
         "process.env.NODE_ENV": JSON.stringify(process.env.NODE_ENV),
       }),
-      json(),
       resolve({ preferBuiltins: true, extensions }),
       commonjs(),
       typescript(),
-      terser({ compress: true, mangle: true, format: { comments: false } }),
+      terser({ sourceMap: { includeSources: true, url: "inline" }, compress: true, mangle: true, format: { comments: false } }),
     ],
   },
   // Injector
@@ -42,10 +38,9 @@ const config = [
     output: { format: "es", file: "./dist/runtime/inject-css.js" },
     plugins: [
       externals({ deps: true }),
-      json(),
       resolve({ preferBuiltins: true }),
       commonjs(),
-      terser({ format: { comments: false } }),
+      terser({ compress: true, mangle: false, format: { comments: false } }),
     ],
   },
   // Declaration
@@ -57,10 +52,7 @@ const config = [
       dts({ respectExternal: false }),
       {
         name: "shims",
-        banner: readdirSync(`${__dirname}/src/shims`)
-          .map(s => s.replace(/\.ts$/, "").replace(/\.d$/, ""))
-          .map(s => `/// <reference types="./shims/${s}" />`)
-          .join("\n"),
+        banner: readdirSync(`${import.meta.dirname}/src/shims`).map(s => `/// <reference types="./shims/${s.replace(/\.ts$/, "").replace(/\.d$/, "")}" />`).join("\n"),
       },
     ],
   },

@@ -1152,16 +1152,16 @@ exports[`code-splitting multi-entry: css 4`] = `
 `;
 
 exports[`code-splitting multi-entry: css 5`] = `
-".nestedScript_nestedScript {
-  color: rebeccapurple;
-}
-.nondynamic_nondynamic {
+".nondynamic_nondynamic {
   color: deepskyblue;
 }
 .nondynamic2_nondynamic2 {
   color: deeppink;
 }
-/*# sourceMappingURL=nested-script-Dg1AeCGR.css.map */"
+.nestedScript_nestedScript {
+  color: rebeccapurple;
+}
+/*# sourceMappingURL=nested-script-CD_hUBxg.css.map */"
 `;
 
 exports[`code-splitting multi-entry: css 6`] = `
@@ -1264,7 +1264,7 @@ exports[`code-splitting multi-entry: map 3`] = `"{"version":3,"sources":["../../
 
 exports[`code-splitting multi-entry: map 4`] = `"{"version":3,"sources":["../../../../code-splitting/thirdtwo.scss","../../../../code-splitting/fourthtwo.scss"],"names":[],"mappings":"AAAA;EACE,cAAA;AACF;ACFA;EACE,eAAA;AACF","file":"indextwo-DCSRpozl.css","sourcesContent":[".thirdtwo {\\n  color: hotpink;\\n}\\n",".fourthtwo {\\n  color: honeydew;\\n}\\n"]}"`;
 
-exports[`code-splitting multi-entry: map 5`] = `"{"version":3,"sources":["../../../../code-splitting/nested-script.scss","../../../../code-splitting/nondynamic.scss","../../../../code-splitting/nondynamic2.scss"],"names":[],"mappings":"AAAA;EACE,oBAAA;AACF;ACFA;EACE,kBAAA;AACF;ACFA;EACE,eAAA;AACF","file":"nested-script-Dg1AeCGR.css","sourcesContent":[".nested-script {\\n  color: rebeccapurple;\\n}\\n",".nondynamic {\\n  color: deepskyblue;\\n}\\n",".nondynamic2 {\\n  color: deeppink;\\n}\\n"]}"`;
+exports[`code-splitting multi-entry: map 5`] = `"{"version":3,"sources":["../../../../code-splitting/nondynamic.scss","../../../../code-splitting/nondynamic2.scss","../../../../code-splitting/nested-script.scss"],"names":[],"mappings":"AAAA;EACE,kBAAA;AACF;ACFA;EACE,eAAA;AACF;ACFA;EACE,oBAAA;AACF","file":"nested-script-CD_hUBxg.css","sourcesContent":[".nondynamic {\\n  color: deepskyblue;\\n}\\n",".nondynamic2 {\\n  color: deeppink;\\n}\\n",".nested-script {\\n  color: rebeccapurple;\\n}\\n"]}"`;
 
 exports[`code-splitting multi-entry: map 6`] = `"{"version":3,"sources":["../../../../code-splitting/other-script.scss"],"names":[],"mappings":"AAAA;EACE,YAAA;AACF","file":"other-script-BvJ8-0ve.css","sourcesContent":[".other-script {\\n  color: wheat;\\n}\\n"]}"`;
 
@@ -1299,16 +1299,16 @@ exports[`code-splitting multi-entry-single: css 1`] = `
 .otherScript_otherScript {
   color: wheat;
 }
-.nestedScript_nestedScript {
-  color: rebeccapurple;
-}
 .nondynamic_nondynamic {
   color: deepskyblue;
 }
 .nondynamic2_nondynamic2 {
   color: deeppink;
 }
-/*# sourceMappingURL=extracted-zdD_XA4U.css.map */"
+.nestedScript_nestedScript {
+  color: rebeccapurple;
+}
+/*# sourceMappingURL=extracted-0275Un_y.css.map */"
 `;
 
 exports[`code-splitting multi-entry-single: js 1`] = `
@@ -1389,7 +1389,7 @@ export { css, modules_7a038d99 as default };
 "
 `;
 
-exports[`code-splitting multi-entry-single: map 1`] = `"{"version":3,"sources":["../../../../code-splitting/sub/first.scss","../../../../code-splitting/third.scss","../../../../code-splitting/fourth.scss","../../../../code-splitting/thirdtwo.scss","../../../../code-splitting/fourthtwo.scss","../../../../code-splitting/partial.css","../../../../code-splitting/first.scss","../../../../code-splitting/second.scss","../../../../code-splitting/other-script.scss","../../../../code-splitting/nested-script.scss","../../../../code-splitting/nondynamic.scss","../../../../code-splitting/nondynamic2.scss"],"names":[],"mappings":"AAAA;EACE,YAAA;AACF;ACFA;EACE,aAAA;AACF;ACFA;EACE,cAAA;AACF;ACFA;EACE,cAAA;AACF;ACFA;EACE,eAAA;AACF;ACFA;EACE,gBAAA;ACCF;;AAAA;EACE,UAAA;AAGF;ACNA;EACE,gBAAA;AACF;ACFA;EACE,YAAA;AACF;ACFA;EACE,oBAAA;AACF;ACFA;EACE,kBAAA;AACF;ACFA;EACE,eAAA;AACF","file":"extracted-zdD_XA4U.css","sourcesContent":[".first_sub {\\n  color: black;\\n}\\n",".third {\\n  color: maroon;\\n}\\n",".fourth {\\n  color: magenta;\\n}\\n",".thirdtwo {\\n  color: hotpink;\\n}\\n",".fourthtwo {\\n  color: honeydew;\\n}\\n",".partial {\\n  color: rosybrown;\\n}\\n","@use \\"./partial.css\\";\\n\\n.first {\\n  color: red;\\n}\\n",".second {\\n  color: royalblue;\\n}\\n",".other-script {\\n  color: wheat;\\n}\\n",".nested-script {\\n  color: rebeccapurple;\\n}\\n",".nondynamic {\\n  color: deepskyblue;\\n}\\n",".nondynamic2 {\\n  color: deeppink;\\n}\\n"]}"`;
+exports[`code-splitting multi-entry-single: map 1`] = `"{"version":3,"sources":["../../../../code-splitting/sub/first.scss","../../../../code-splitting/third.scss","../../../../code-splitting/fourth.scss","../../../../code-splitting/thirdtwo.scss","../../../../code-splitting/fourthtwo.scss","../../../../code-splitting/partial.css","../../../../code-splitting/first.scss","../../../../code-splitting/second.scss","../../../../code-splitting/other-script.scss","../../../../code-splitting/nondynamic.scss","../../../../code-splitting/nondynamic2.scss","../../../../code-splitting/nested-script.scss"],"names":[],"mappings":"AAAA;EACE,YAAA;AACF;ACFA;EACE,aAAA;AACF;ACFA;EACE,cAAA;AACF;ACFA;EACE,cAAA;AACF;ACFA;EACE,eAAA;AACF;ACFA;EACE,gBAAA;ACCF;;AAAA;EACE,UAAA;AAGF;ACNA;EACE,gBAAA;AACF;ACFA;EACE,YAAA;AACF;ACFA;EACE,kBAAA;AACF;ACFA;EACE,eAAA;AACF;ACFA;EACE,oBAAA;AACF","file":"extracted-0275Un_y.css","sourcesContent":[".first_sub {\\n  color: black;\\n}\\n",".third {\\n  color: maroon;\\n}\\n",".fourth {\\n  color: magenta;\\n}\\n",".thirdtwo {\\n  color: hotpink;\\n}\\n",".fourthtwo {\\n  color: honeydew;\\n}\\n",".partial {\\n  color: rosybrown;\\n}\\n","@use \\"./partial.css\\";\\n\\n.first {\\n  color: red;\\n}\\n",".second {\\n  color: royalblue;\\n}\\n",".other-script {\\n  color: wheat;\\n}\\n",".nondynamic {\\n  color: deepskyblue;\\n}\\n",".nondynamic2 {\\n  color: deeppink;\\n}\\n",".nested-script {\\n  color: rebeccapurple;\\n}\\n"]}"`;
 
 exports[`code-splitting preserve-modules: css 1`] = `
 ".first_partial {
@@ -1416,23 +1416,14 @@ exports[`code-splitting preserve-modules: css 3`] = `
 .fourth_fourth {
   color: magenta;
 }
-.first_first_sub {
-  color: black;
-}
-/*# sourceMappingURL=index-dtPNF0rD.css.map */"
+/*# sourceMappingURL=index-CbRACIBJ.css.map */"
 `;
 
 exports[`code-splitting preserve-modules: css 4`] = `
 ".nestedScript_nestedScript {
   color: rebeccapurple;
 }
-.nondynamic_nondynamic {
-  color: deepskyblue;
-}
-.nondynamic2_nondynamic2 {
-  color: deeppink;
-}
-/*# sourceMappingURL=nested-script-Dg1AeCGR.css.map */"
+/*# sourceMappingURL=nested-script-DkmzP6FN.css.map */"
 `;
 
 exports[`code-splitting preserve-modules: css 5`] = `
@@ -1568,9 +1559,9 @@ exports[`code-splitting preserve-modules: map 1`] = `"{"version":3,"sources":[".
 
 exports[`code-splitting preserve-modules: map 2`] = `"{"version":3,"sources":["../../../../code-splitting/fourth.scss"],"names":[],"mappings":"AAAA;EACE,cAAA;AACF","file":"fourth.scss-CDnly6Q_.css","sourcesContent":[".fourth {\\n  color: magenta;\\n}\\n"]}"`;
 
-exports[`code-splitting preserve-modules: map 3`] = `"{"version":3,"sources":["../../../../code-splitting/third.scss","../../../../code-splitting/fourth.scss","../../../../code-splitting/sub/first.scss"],"names":[],"mappings":"AAAA;EACE,aAAA;AACF;ACFA;EACE,cAAA;AACF;ACFA;EACE,YAAA;AACF","file":"index-dtPNF0rD.css","sourcesContent":[".third {\\n  color: maroon;\\n}\\n",".fourth {\\n  color: magenta;\\n}\\n",".first_sub {\\n  color: black;\\n}\\n"]}"`;
+exports[`code-splitting preserve-modules: map 3`] = `"{"version":3,"sources":["../../../../code-splitting/third.scss","../../../../code-splitting/fourth.scss"],"names":[],"mappings":"AAAA;EACE,aAAA;AACF;ACFA;EACE,cAAA;AACF","file":"index-CbRACIBJ.css","sourcesContent":[".third {\\n  color: maroon;\\n}\\n",".fourth {\\n  color: magenta;\\n}\\n"]}"`;
 
-exports[`code-splitting preserve-modules: map 4`] = `"{"version":3,"sources":["../../../../code-splitting/nested-script.scss","../../../../code-splitting/nondynamic.scss","../../../../code-splitting/nondynamic2.scss"],"names":[],"mappings":"AAAA;EACE,oBAAA;AACF;ACFA;EACE,kBAAA;AACF;ACFA;EACE,eAAA;AACF","file":"nested-script-Dg1AeCGR.css","sourcesContent":[".nested-script {\\n  color: rebeccapurple;\\n}\\n",".nondynamic {\\n  color: deepskyblue;\\n}\\n",".nondynamic2 {\\n  color: deeppink;\\n}\\n"]}"`;
+exports[`code-splitting preserve-modules: map 4`] = `"{"version":3,"sources":["../../../../code-splitting/nested-script.scss"],"names":[],"mappings":"AAAA;EACE,oBAAA;AACF","file":"nested-script-DkmzP6FN.css","sourcesContent":[".nested-script {\\n  color: rebeccapurple;\\n}\\n"]}"`;
 
 exports[`code-splitting preserve-modules: map 5`] = `"{"version":3,"sources":["../../../../code-splitting/nondynamic.scss","../../../../code-splitting/nondynamic2.scss"],"names":[],"mappings":"AAAA;EACE,kBAAA;AACF;ACFA;EACE,eAAA;AACF","file":"nondynamic-Bv0e41YY.css","sourcesContent":[".nondynamic {\\n  color: deepskyblue;\\n}\\n",".nondynamic2 {\\n  color: deeppink;\\n}\\n"]}"`;
 
@@ -1616,10 +1607,7 @@ exports[`code-splitting preserve-modules-multi-entry: css 4`] = `
 .fourth_fourth {
   color: magenta;
 }
-.first_first_sub {
-  color: black;
-}
-/*# sourceMappingURL=index-dtPNF0rD.css.map */"
+/*# sourceMappingURL=index-CbRACIBJ.css.map */"
 `;
 
 exports[`code-splitting preserve-modules-multi-entry: css 5`] = `
@@ -1629,23 +1617,14 @@ exports[`code-splitting preserve-modules-multi-entry: css 5`] = `
 .fourthtwo_fourthtwo {
   color: honeydew;
 }
-.first_first_sub {
-  color: black;
-}
-/*# sourceMappingURL=indextwo-BKh0LbxI.css.map */"
+/*# sourceMappingURL=indextwo-DCSRpozl.css.map */"
 `;
 
 exports[`code-splitting preserve-modules-multi-entry: css 6`] = `
 ".nestedScript_nestedScript {
   color: rebeccapurple;
 }
-.nondynamic_nondynamic {
-  color: deepskyblue;
-}
-.nondynamic2_nondynamic2 {
-  color: deeppink;
-}
-/*# sourceMappingURL=nested-script-Dg1AeCGR.css.map */"
+/*# sourceMappingURL=nested-script-DkmzP6FN.css.map */"
 `;
 
 exports[`code-splitting preserve-modules-multi-entry: css 7`] = `
@@ -1820,11 +1799,11 @@ exports[`code-splitting preserve-modules-multi-entry: map 2`] = `"{"version":3,"
 
 exports[`code-splitting preserve-modules-multi-entry: map 3`] = `"{"version":3,"sources":["../../../../code-splitting/fourthtwo.scss"],"names":[],"mappings":"AAAA;EACE,eAAA;AACF","file":"fourthtwo.scss-Blt4SvX2.css","sourcesContent":[".fourthtwo {\\n  color: honeydew;\\n}\\n"]}"`;
 
-exports[`code-splitting preserve-modules-multi-entry: map 4`] = `"{"version":3,"sources":["../../../../code-splitting/third.scss","../../../../code-splitting/fourth.scss","../../../../code-splitting/sub/first.scss"],"names":[],"mappings":"AAAA;EACE,aAAA;AACF;ACFA;EACE,cAAA;AACF;ACFA;EACE,YAAA;AACF","file":"index-dtPNF0rD.css","sourcesContent":[".third {\\n  color: maroon;\\n}\\n",".fourth {\\n  color: magenta;\\n}\\n",".first_sub {\\n  color: black;\\n}\\n"]}"`;
+exports[`code-splitting preserve-modules-multi-entry: map 4`] = `"{"version":3,"sources":["../../../../code-splitting/third.scss","../../../../code-splitting/fourth.scss"],"names":[],"mappings":"AAAA;EACE,aAAA;AACF;ACFA;EACE,cAAA;AACF","file":"index-CbRACIBJ.css","sourcesContent":[".third {\\n  color: maroon;\\n}\\n",".fourth {\\n  color: magenta;\\n}\\n"]}"`;
 
-exports[`code-splitting preserve-modules-multi-entry: map 5`] = `"{"version":3,"sources":["../../../../code-splitting/thirdtwo.scss","../../../../code-splitting/fourthtwo.scss","../../../../code-splitting/sub/first.scss"],"names":[],"mappings":"AAAA;EACE,cAAA;AACF;ACFA;EACE,eAAA;AACF;ACFA;EACE,YAAA;AACF","file":"indextwo-BKh0LbxI.css","sourcesContent":[".thirdtwo {\\n  color: hotpink;\\n}\\n",".fourthtwo {\\n  color: honeydew;\\n}\\n",".first_sub {\\n  color: black;\\n}\\n"]}"`;
+exports[`code-splitting preserve-modules-multi-entry: map 5`] = `"{"version":3,"sources":["../../../../code-splitting/thirdtwo.scss","../../../../code-splitting/fourthtwo.scss"],"names":[],"mappings":"AAAA;EACE,cAAA;AACF;ACFA;EACE,eAAA;AACF","file":"indextwo-DCSRpozl.css","sourcesContent":[".thirdtwo {\\n  color: hotpink;\\n}\\n",".fourthtwo {\\n  color: honeydew;\\n}\\n"]}"`;
 
-exports[`code-splitting preserve-modules-multi-entry: map 6`] = `"{"version":3,"sources":["../../../../code-splitting/nested-script.scss","../../../../code-splitting/nondynamic.scss","../../../../code-splitting/nondynamic2.scss"],"names":[],"mappings":"AAAA;EACE,oBAAA;AACF;ACFA;EACE,kBAAA;AACF;ACFA;EACE,eAAA;AACF","file":"nested-script-Dg1AeCGR.css","sourcesContent":[".nested-script {\\n  color: rebeccapurple;\\n}\\n",".nondynamic {\\n  color: deepskyblue;\\n}\\n",".nondynamic2 {\\n  color: deeppink;\\n}\\n"]}"`;
+exports[`code-splitting preserve-modules-multi-entry: map 6`] = `"{"version":3,"sources":["../../../../code-splitting/nested-script.scss"],"names":[],"mappings":"AAAA;EACE,oBAAA;AACF","file":"nested-script-DkmzP6FN.css","sourcesContent":[".nested-script {\\n  color: rebeccapurple;\\n}\\n"]}"`;
 
 exports[`code-splitting preserve-modules-multi-entry: map 7`] = `"{"version":3,"sources":["../../../../code-splitting/nondynamic.scss","../../../../code-splitting/nondynamic2.scss"],"names":[],"mappings":"AAAA;EACE,kBAAA;AACF;ACFA;EACE,eAAA;AACF","file":"nondynamic-Bv0e41YY.css","sourcesContent":[".nondynamic {\\n  color: deepskyblue;\\n}\\n",".nondynamic2 {\\n  color: deeppink;\\n}\\n"]}"`;
 
@@ -1962,14 +1941,14 @@ export { modules_e919fe0c as default };
 exports[`code-splitting preserve-modules-single: map 1`] = `"{"version":3,"sources":["../../../../code-splitting/partial.css","../../../../code-splitting/first.scss","../../../../code-splitting/second.scss","../../../../code-splitting/other-script.scss","../../../../code-splitting/third.scss","../../../../code-splitting/fourth.scss","../../../../code-splitting/sub/first.scss","../../../../code-splitting/nested-script.scss","../../../../code-splitting/nondynamic.scss","../../../../code-splitting/nondynamic2.scss"],"names":[],"mappings":"AAAA;EACE,gBAAA;ACCF;;AAAA;EACE,UAAA;AAGF;ACNA;EACE,gBAAA;AACF;ACFA;EACE,YAAA;AACF;ACFA;EACE,aAAA;AACF;ACFA;EACE,cAAA;AACF;ACFA;EACE,YAAA;AACF;ACFA;EACE,oBAAA;AACF;ACFA;EACE,kBAAA;AACF;ACFA;EACE,eAAA;AACF","file":"extracted-DgOIrfgf.css","sourcesContent":[".partial {\\n  color: rosybrown;\\n}\\n","@use \\"./partial.css\\";\\n\\n.first {\\n  color: red;\\n}\\n",".second {\\n  color: royalblue;\\n}\\n",".other-script {\\n  color: wheat;\\n}\\n",".third {\\n  color: maroon;\\n}\\n",".fourth {\\n  color: magenta;\\n}\\n",".first_sub {\\n  color: black;\\n}\\n",".nested-script {\\n  color: rebeccapurple;\\n}\\n",".nondynamic {\\n  color: deepskyblue;\\n}\\n",".nondynamic2 {\\n  color: deeppink;\\n}\\n"]}"`;
 
 exports[`code-splitting single: css 1`] = `
-".third_third {
+".first_first_sub {
+  color: black;
+}
+.third_third {
   color: maroon;
 }
 .fourth_fourth {
   color: magenta;
-}
-.first_first_sub {
-  color: black;
 }
 .first_partial {
   color: rosybrown;
@@ -1984,16 +1963,16 @@ exports[`code-splitting single: css 1`] = `
 .otherScript_otherScript {
   color: wheat;
 }
-.nestedScript_nestedScript {
-  color: rebeccapurple;
-}
 .nondynamic_nondynamic {
   color: deepskyblue;
 }
 .nondynamic2_nondynamic2 {
   color: deeppink;
 }
-/*# sourceMappingURL=extracted-B_rMTnx4.css.map */"
+.nestedScript_nestedScript {
+  color: rebeccapurple;
+}
+/*# sourceMappingURL=extracted-EAVaBJgg.css.map */"
 `;
 
 exports[`code-splitting single: js 1`] = `
@@ -2051,7 +2030,7 @@ export { css, modules_7a038d99 as default };
 "
 `;
 
-exports[`code-splitting single: map 1`] = `"{"version":3,"sources":["../../../../code-splitting/third.scss","../../../../code-splitting/fourth.scss","../../../../code-splitting/sub/first.scss","../../../../code-splitting/partial.css","../../../../code-splitting/first.scss","../../../../code-splitting/second.scss","../../../../code-splitting/other-script.scss","../../../../code-splitting/nested-script.scss","../../../../code-splitting/nondynamic.scss","../../../../code-splitting/nondynamic2.scss"],"names":[],"mappings":"AAAA;EACE,aAAA;AACF;ACFA;EACE,cAAA;AACF;ACFA;EACE,YAAA;AACF;ACFA;EACE,gBAAA;ACCF;;AAAA;EACE,UAAA;AAGF;ACNA;EACE,gBAAA;AACF;ACFA;EACE,YAAA;AACF;ACFA;EACE,oBAAA;AACF;ACFA;EACE,kBAAA;AACF;ACFA;EACE,eAAA;AACF","file":"extracted-B_rMTnx4.css","sourcesContent":[".third {\\n  color: maroon;\\n}\\n",".fourth {\\n  color: magenta;\\n}\\n",".first_sub {\\n  color: black;\\n}\\n",".partial {\\n  color: rosybrown;\\n}\\n","@use \\"./partial.css\\";\\n\\n.first {\\n  color: red;\\n}\\n",".second {\\n  color: royalblue;\\n}\\n",".other-script {\\n  color: wheat;\\n}\\n",".nested-script {\\n  color: rebeccapurple;\\n}\\n",".nondynamic {\\n  color: deepskyblue;\\n}\\n",".nondynamic2 {\\n  color: deeppink;\\n}\\n"]}"`;
+exports[`code-splitting single: map 1`] = `"{"version":3,"sources":["../../../../code-splitting/sub/first.scss","../../../../code-splitting/third.scss","../../../../code-splitting/fourth.scss","../../../../code-splitting/partial.css","../../../../code-splitting/first.scss","../../../../code-splitting/second.scss","../../../../code-splitting/other-script.scss","../../../../code-splitting/nondynamic.scss","../../../../code-splitting/nondynamic2.scss","../../../../code-splitting/nested-script.scss"],"names":[],"mappings":"AAAA;EACE,YAAA;AACF;ACFA;EACE,aAAA;AACF;ACFA;EACE,cAAA;AACF;ACFA;EACE,gBAAA;ACCF;;AAAA;EACE,UAAA;AAGF;ACNA;EACE,gBAAA;AACF;ACFA;EACE,YAAA;AACF;ACFA;EACE,kBAAA;AACF;ACFA;EACE,eAAA;AACF;ACFA;EACE,oBAAA;AACF","file":"extracted-EAVaBJgg.css","sourcesContent":[".first_sub {\\n  color: black;\\n}\\n",".third {\\n  color: maroon;\\n}\\n",".fourth {\\n  color: magenta;\\n}\\n",".partial {\\n  color: rosybrown;\\n}\\n","@use \\"./partial.css\\";\\n\\n.first {\\n  color: red;\\n}\\n",".second {\\n  color: royalblue;\\n}\\n",".other-script {\\n  color: wheat;\\n}\\n",".nondynamic {\\n  color: deepskyblue;\\n}\\n",".nondynamic2 {\\n  color: deeppink;\\n}\\n",".nested-script {\\n  color: rebeccapurple;\\n}\\n"]}"`;
 
 exports[`code-splitting true: css 1`] = `
 ".first_partial {
@@ -2065,29 +2044,29 @@ exports[`code-splitting true: css 1`] = `
 `;
 
 exports[`code-splitting true: css 2`] = `
-".third_third {
+".first_first_sub {
+  color: black;
+}
+.third_third {
   color: maroon;
 }
 .fourth_fourth {
   color: magenta;
 }
-.first_first_sub {
-  color: black;
-}
-/*# sourceMappingURL=index-dtPNF0rD.css.map */"
+/*# sourceMappingURL=index-DYG8wDJU.css.map */"
 `;
 
 exports[`code-splitting true: css 3`] = `
-".nestedScript_nestedScript {
-  color: rebeccapurple;
-}
-.nondynamic_nondynamic {
+".nondynamic_nondynamic {
   color: deepskyblue;
 }
 .nondynamic2_nondynamic2 {
   color: deeppink;
 }
-/*# sourceMappingURL=nested-script-Dg1AeCGR.css.map */"
+.nestedScript_nestedScript {
+  color: rebeccapurple;
+}
+/*# sourceMappingURL=nested-script-CD_hUBxg.css.map */"
 `;
 
 exports[`code-splitting true: css 4`] = `
@@ -2161,9 +2140,9 @@ export { css, modules_7a038d99 as default };
 
 exports[`code-splitting true: map 1`] = `"{"version":3,"sources":["../../../../code-splitting/partial.css","../../../../code-splitting/first.scss"],"names":[],"mappings":"AAAA;EACE,gBAAA;ACCF;;AAAA;EACE,UAAA;AAGF","file":"first-CinPz4ld.css","sourcesContent":[".partial {\\n  color: rosybrown;\\n}\\n","@use \\"./partial.css\\";\\n\\n.first {\\n  color: red;\\n}\\n"]}"`;
 
-exports[`code-splitting true: map 2`] = `"{"version":3,"sources":["../../../../code-splitting/third.scss","../../../../code-splitting/fourth.scss","../../../../code-splitting/sub/first.scss"],"names":[],"mappings":"AAAA;EACE,aAAA;AACF;ACFA;EACE,cAAA;AACF;ACFA;EACE,YAAA;AACF","file":"index-dtPNF0rD.css","sourcesContent":[".third {\\n  color: maroon;\\n}\\n",".fourth {\\n  color: magenta;\\n}\\n",".first_sub {\\n  color: black;\\n}\\n"]}"`;
+exports[`code-splitting true: map 2`] = `"{"version":3,"sources":["../../../../code-splitting/sub/first.scss","../../../../code-splitting/third.scss","../../../../code-splitting/fourth.scss"],"names":[],"mappings":"AAAA;EACE,YAAA;AACF;ACFA;EACE,aAAA;AACF;ACFA;EACE,cAAA;AACF","file":"index-DYG8wDJU.css","sourcesContent":[".first_sub {\\n  color: black;\\n}\\n",".third {\\n  color: maroon;\\n}\\n",".fourth {\\n  color: magenta;\\n}\\n"]}"`;
 
-exports[`code-splitting true: map 3`] = `"{"version":3,"sources":["../../../../code-splitting/nested-script.scss","../../../../code-splitting/nondynamic.scss","../../../../code-splitting/nondynamic2.scss"],"names":[],"mappings":"AAAA;EACE,oBAAA;AACF;ACFA;EACE,kBAAA;AACF;ACFA;EACE,eAAA;AACF","file":"nested-script-Dg1AeCGR.css","sourcesContent":[".nested-script {\\n  color: rebeccapurple;\\n}\\n",".nondynamic {\\n  color: deepskyblue;\\n}\\n",".nondynamic2 {\\n  color: deeppink;\\n}\\n"]}"`;
+exports[`code-splitting true: map 3`] = `"{"version":3,"sources":["../../../../code-splitting/nondynamic.scss","../../../../code-splitting/nondynamic2.scss","../../../../code-splitting/nested-script.scss"],"names":[],"mappings":"AAAA;EACE,kBAAA;AACF;ACFA;EACE,eAAA;AACF;ACFA;EACE,oBAAA;AACF","file":"nested-script-CD_hUBxg.css","sourcesContent":[".nondynamic {\\n  color: deepskyblue;\\n}\\n",".nondynamic2 {\\n  color: deeppink;\\n}\\n",".nested-script {\\n  color: rebeccapurple;\\n}\\n"]}"`;
 
 exports[`code-splitting true: map 4`] = `"{"version":3,"sources":["../../../../code-splitting/other-script.scss"],"names":[],"mappings":"AAAA;EACE,YAAA;AACF","file":"other-script-BvJ8-0ve.css","sourcesContent":[".other-script {\\n  color: wheat;\\n}\\n"]}"`;
 

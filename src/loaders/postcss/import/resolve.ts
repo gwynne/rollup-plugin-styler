@@ -1,4 +1,4 @@
-import fs from "fs-extra";
+import fs from "node:fs";
 import qs from "query-string";
 import { resolveAsync } from "../../../utils/resolve.js";
 
@@ -22,7 +22,7 @@ const resolve: ImportResolve = async (inputUrl, basedir, extensions) => {
   const parseOptions = { parseFragmentIdentifier: true, sort: false as const, decode: false };
   const { url } = qs.parseUrl(inputUrl, parseOptions);
   const from = await resolveAsync([url, `./${url}`], options);
-  return { from, source: await fs.readFile(from) };
+  return { from, source: fs.readFileSync(from) };
 };
 
 export default resolve;

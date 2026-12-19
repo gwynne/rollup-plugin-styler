@@ -1,4 +1,4 @@
-import fs from "fs-extra";
+import fs from "node:fs";
 import { resolveAsync } from "../../utils/resolve.js";
 import { getUrlOfPartial, normalizeUrl } from "../../utils/url.js";
 
@@ -21,7 +21,7 @@ const getStylesFileManager = (less: LessStatic): Less.FileManager =>
       if (opts.paths) options.basedirs.push(...opts.paths);
       // Give precedence to importing a partial
       const id = await resolveAsync([partialUrl, url], options);
-      return { filename: id, contents: await fs.readFile(id, "utf8") };
+      return { filename: id, contents: fs.readFileSync(id, "utf8") };
     }
   })();
 
